@@ -1,16 +1,18 @@
 ## Q: What is CxFlow?
 CxFlow is a solution that enables creating projects automatically, scans orchestration and facilitates feedback channels in a closed loop mode.
 
-## Q: Why does it benefit customers?
-Enables customs to incorporate Checkmarx into their DevOps/Release pipelines as early as possible. 
+## Q: What the main benefits of CxFlow?
+CxFlow aids in incorporating Checkmarx scanning into DevOps/Release pipelines as early as possible. 
 
 ## Q: What are typical use cases?
 Refer to [CxFlow Workflows](https://github.com/checkmarx-ltd/cx-flow/wiki/Workflows) for further information.
 
 ## Q: Is CxFlow supported by the product team?
 CxFlow is supported by the product team. Tickets can be opened via the regular workflow. SEG will decide to whom the ticket is routed, based on the production matrix and progress.
-Actors & Responsibilities can be found here: Actors & Responsibilities 
-Support page: Support
+
+
+## Q: How does Checkmarx support CxFlow implementations?
+Checkmarx supports deploying and maintaining CxFlow by leveraging Checkmarx Professional Services for CxFlow iplementation, setup, and maintenance.
 
 ## Q: Does CxFlow have Checkmarx Licensing requirements?
 No. CxFlow is a tool developed interdependently from the Checkmarx product line and does not require any additions to existing customer licenses.
@@ -49,26 +51,16 @@ Refer to [Pre-Requisites and Requirements\(https://github.com/checkmarx-ltd/cx-f
 ## Q: When are Issues created from CxFlow into a Defect Tracking system?
 Issues are only created when a Push event into a protected branch occurs. When a Pull/Merge Request is created (and CxFlow scans the new code), the vulnerability information is displayed in the Pull/Merge Request comments and does NOT create issues in the defect tracking system.
 
-## Q: How can I demo CxFlow to a customer?
+## Q: How can I demo CxFlow?
 Professional Services has created an easy-to-use CxFlow Demo Instance (sub-project of CxPsPowerHasks) script to assist with easy deployment and demonstration of CxFlow.
-
-### EMEA
-CxFlow is installed on the TS AWS Demo Instances, which allows Sales Engineers to demo example use cases to customers. 
-
-### NA
-NA SEs should go through the [listed labs](https://checkmarx.atlassian.net/wiki/spaces/PTS/pages/1561887594) to create their own demo environments.  Please reach out to your direct manager for assistance.
-
-### APAC
-_To be defined_.
 
 ## Q: Is CxFlow open source?
 Yes. The code can be found [here](https://github.com/checkmarx-ts/cx-flow). Connect to preview 
-
-**Note**: You may not want to send this to a customer as they might want to implement CxFlow themselves, hich has issues in 9 out of 10 cases. We recommend contacting Professional Services.
+**Note**: CxFlow is a technical solution. Although it is open source and available for anyone to deploy, Checkmarx recommends and supports installations assisted by Checkmarx Professional Services
 
 ## Q: Has CxFlow been security tested and scanned for known vulnerabilities?
 Yes. CxFlow has undergone multiple test runs at several stages with various testing tools.
-For additional information, contact the Product Manager.
+For additional information, contact your Checkmarx Representative.
 
 ## Q: If I have an issue / feature request item where can I report it?
 CxFlow feature requests and issues should be reported like any other product feature request. CxFlow is available just like any other Checkmarx component.
@@ -76,8 +68,8 @@ CxFlow feature requests and issues should be reported like any other product fea
 ## Q: How do I obtain the latest version of CxFlow?
 You can find the current release on the [GitHub releases page](https://github.com/checkmarx-ts/cx-flow/releases).
 
-## Q: How do I (Checkmarx employee) get started with CxFlow?
-_To be defined_.
+## Q: How do I get started with CxFlow?
+Please see the labs section detailed here: 
 
 # Process & Workflow
 
@@ -89,7 +81,7 @@ Overrides can be used at the WebHook level and config as code can be added to th
 [Config As Code](https://checkmarx.atlassian.net/wiki/spaces/PTS/pages/1360560195/Config+As+Code)
 
 ## Q: Can a single yaml file be used to connect to multiple defect tracking systems?
-Yes - with the limitation of one Jira instance. _Examples will be made available_.
+Yes - with the limitation of one Jira instance. Please see the lab _____ here:
 
 ## Q: How do you manage the project creation within CxSAST when running CxFlow in WebHook mode?
 Overrides can be used to assign the same name to multiple projects.  Alternatively, a groovy script can be used to help decide on project names and if it should be scanned. Refer also to [CxFlow Configuration](https://checkmarx.atlassian.net/wiki/spaces/PTS/pages/1276641334/CxFlow+Configuration#CxFlowConfiguration-WebHookURLOverrideParameters-Details(relatedtoabove)) 
