@@ -13,6 +13,61 @@ https://github.com/checkmarx-ltd/cx-flow/releases
 1. This guide is using CxFlow version 1.5.4, if you download another version, input your version in the command below
 1. In the folder create a file titled application.yml
 1. Add the text below to the application.yml file replacing any values enclosed in ###\<\>### with your appropriate value
+*Note* This .yml file is for CxSAST version 8.9. Navigate to the 9.0 link on the side bar ->
+*Note* client-secret is the correct value for CxSAST, and is not actually a secret value. It is the OIDC client secret used for API login to Checkmarx.
+```
+server:
+  port: 8982
+logging:
+  file: flow.log
+
+cxflow:
+  bug-tracker: GitHub
+  bug-tracker-impl:
+  - GitHub
+  branches:
+  - master
+  filter-severity:
+  filter-category:
+  - SQL_Injection
+  - Stored_XSS
+  - Reflected_XSS_All_Clients
+  filter-cwe:
+  filter-status:
+  #   - Urgent
+  #   - Confirmed
+  #mitre-url: https://cwe.mitre.org/data/definitions/%s.html
+  #wiki-url: https://custodela.atlassian.net/wiki/spaces/AS/pages/79462432/Remediation+Guidance
+  codebash-url: https://checkmarx-demo.codebashing.com/courses/
+
+checkmarx:
+  username: ###<username>###
+  password: ###<password>###
+  client-secret: 014DF517-39D1-4453-B7B3-9930C563627C
+  base-url: ###<CxSAST url or http://localhost>###
+  team: \CxServer\SP\Company
+  url: ${checkmarx.base-url}/cxrestapi
+  #WSDL Config
+  portal-url: ${checkmarx.base-url}/cxwebinterface/Portal/CxWebService.asmx
+  sdk-url: ${checkmarx.base-url}/cxwebinterface/SDK/CxSDKWebService.asmx
+  portal-wsdl: ${checkmarx.base-url}/Portal/CxWebService.asmx?wsdl
+  sdk-wsdl: ${checkmarx.base-url}/SDK/CxSDKWebService.asmx?wsdl
+
+
+github:
+  webhook-token: 12345
+  token: ###<githubtoken>###
+  url: https://github.com
+  api-url: https://api.github.com/repos/
+  false-positive-label: false-positive
+  block-merge: true
+```
+1. If this is for a demo purpose, you can use ngrok to generate a resolvable address for your CxSAST manager
+1. Download ngrok from https://ngrok.com/download and unzip to the CxFlow folder
+1. Start ngrok on port 8982 by opening CMD and entering the following command:
+```
+ngrok http 8982
+```
 1. Create an account at www.github.com
 1. Create a public repository titled CxFlowGithub
 1. Import code from your favorite small demo codebase on github. This guide will use https://github.com/psiinon/bodgeit
@@ -26,3 +81,48 @@ https://github.com/checkmarx-ltd/cx-flow/releases
 ```
 java -jar cx-flow-1.5.4.jar --spring.config.location="<path\to>\CxFlow\application.yml" --web
 ```
+1. Create a webhook by selecting your profile and selecting the repo you just created
+1. Navigate to Settings > Webhooks > Add Webhook and fill in the details
+Payload URL | ngrok example: http://4d91e7ed.ngrok.io
+Content type | application/json
+Secret | Webhook token from .yml file, in this example 12345
+Select Events | Pull Requests, Pushes
+1. Click Add Webhook, there should be a checkmarx next to the hook name now
+1. Open your IDE of choice. This demo will use IntelliJ
+1. Check out code using Check out from Version Control, input the URL for your repo example:
+https://github.com/\<username\>/CxFlowGithub
+1. Open README.md and add a line, example: CxFlowMasterPush-Test1
+1. Commit to local git repo and push to origin with comments by clicking the following: VCS > Git > Commit File enter a message like CxFlow push to a protected branch
+1. Click commit and push
+1. Click Push and enter Github credentials on popup. Username is your username, password is the token you created above.
+1. Navigate to the CxSAST web portal. You should see a new scan in the CxSAST queue
+Notice the project name is the RepoName-Branch
+Notice the team is the Github organization. This is set by the team line in the .yml file. It auto creates a team if it does not exist. This can be overridden in the config file with the multi-tenant setting. Please see the CxFlow configuration page for more information.
+1. When the scan finishes, you should see issues on the Issue tab of your Github repo https://github.com/\<username\>/CxFlowGithub/issues
+1. Examine the following issue CX SQL_Injection @ roost/basket.jsp [master]
+1. Open the Checkmarx link and examine the finding
+1. We will now trigger CxFlow from a Pull Request to a protected branch, from branch security-fix to master
+1. Open IntelliJ and create a new local branch called security-fix VCS > Git > Branches > New Branch
+1. Type security-fix and click ok
+1. Open basket.jsp under the root folder and replace lines 53-55 with the following
+```Java
+//Statement stmt = conn.createStatement();
+//Security Fix
+PreparedStatement preparedStatement = con.prepareStatement(sql);
+try {
+//ResultSet rs = stmt.executeQuery("SELECT * FROM Baskets WHERE basketid = " + basketId);
+String sql = "SELECT * FROM Baskets WHERE basketid =?");
+preparedStatement.setString(1, basketId);
+ResetSet rs = preparedStatement.executeQuery();
+```
+1. add the following to line 7 to import the correct package
+```Java
+<%@ page import="java.sql.PreparedStatement" %>
+```
+1. Save the file, commit to the local repo and push to origin:
+  1. File > Save All
+  1. VCS > Git > Commit File and add commit message like added prepared statement on line 55
+  1. Click Commit and Push, then Push
+1. In Github there will be some checks that have not finished yet - Checkmarx Scan
+
+
