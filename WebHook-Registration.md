@@ -7,10 +7,10 @@
 
 
 The url/endpoint for all webhook registrations are as follows:
-http://cxflow | https://cxflow 
-http://cxflow/cx | https://cxflow/cx 
-/cx is an applicable context that can be used, but the default / root context will
-**Note** replace cxflow with end point/port that you are running the webservice (i.e. localhost:8080)
+<br>http://cxflow | https://cxflow 
+<br>http://cxflow/cx | https://cxflow/cx 
+<br>/cx is an applicable context that can be used, but the default / root context will
+<br>**Note** replace cxflow with end point/port that you are running the webservice (i.e. localhost:8080)
 
 ## <a name="webhook">Namespace WebHooks</a>
 WebHooks can be registered at the namespace level (Organization in GitHub, Group within GitLab, Team in Bitbucket).  This will apply the WebHook configuration globally for all Repositories underneath within the hierarchy.
@@ -23,7 +23,7 @@ WebHooks can be registered at the namespace level (Organization in GitHub, Group
 [[/Images/webhookGithub.png|Example of GitHub webhook registration]]
 
 ## <a name="gitlab">GitLab</a>
-[[/Images/webhookGitlab.png|Example of GitLab webhook registration]]
+[[/Images/webhookGitLab.png|Example of GitLab webhook registration]]
 
 ## <a name="azure">Azure Devops</a>
 <br>Azure DevOps requires a different endpoint for Pull and Push events due to the fact the payload and headers cannot be differentiated. 
