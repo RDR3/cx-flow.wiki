@@ -1,7 +1,7 @@
 ## Q: What is CxFlow?
 CxFlow is a solution that enables creating projects automatically, scans orchestration and facilitates feedback channels in a closed loop mode.
 
-## Q: What the main benefits of CxFlow?
+## Q: What are the main benefits of CxFlow?
 CxFlow aids in incorporating Checkmarx scanning into DevOps/Release pipelines as early as possible. 
 
 ## Q: What are typical use cases?
