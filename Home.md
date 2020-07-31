@@ -12,8 +12,10 @@ Requirements:
 https://github.com/checkmarx-ltd/cx-flow/releases
 1. This guide is using CxFlow version 1.5.4, if you download another version, input your version in the command below
 1. In the folder create a file titled application.yml
-1. Add the text below to the application.yml file replacing any values enclosed in ###\<\>### with your appropriate value <br> Under the Checkmarx heading, you should enter your service account's username, password, and confirm the base-rul. Under the Github heading please enter your token and web-hook token if you have entered a value other than this guide's 12345. Finally, enter another port if you are using a port other than 8982. 
- **Note** This .yml file is for CxSAST version 8.9. Navigate to the 9.0 link on the side bar ->  **Note** client-secret is the correct value for CxSAST, and is not actually a secret value. It is the OIDC client secret used for API login to Checkmarx.
+1. Add the text below to the application.yml file replacing any values enclosed in ###\<\>### with your appropriate value 
+<br> Under the Checkmarx heading, you should enter your service account's username, password, and confirm the base-rul. Under the Github heading please enter your token and web-hook token if you have entered a value other than this guide's 12345. Finally, enter another port if you are using a port other than 8982.
+<br>**Note** This .yml file is for CxSAST version 8.9. Navigate to the 9.0 link on the side bar ->
+<br>**Note** client-secret is the correct value for CxSAST, and is not actually a secret value. It is the OIDC client secret used for API login to Checkmarx.
 
 ```
 server:
