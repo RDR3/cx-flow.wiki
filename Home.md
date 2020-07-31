@@ -142,13 +142,13 @@ ResetSet rs = preparedStatement.executeQuery();
 ## Configuration Details
 <br>**Note** This information is duplicated on the Configuration page
 
-### Server Information
+### Server Configuration
 | Config      | Default | Required | WebHook | Command Line | Notes                                                                    |
 |-------------|---------|----------|---------|--------------|--------------------------------------------------------------------------|
 | **server**  |         |          |         |              |                                                                          |
 | port        | 8080    | No       | Yes     | No           | The default value is 8080 unless an environment variable port is defined |
 
-### CxFlow Information
+### CxFlow Configuration
 | Config      | Default | Required | WebHook | Command Line | Notes                                                                    |
 |-------------|---------|----------|---------|--------------|--------------------------------------------------------------------------|
 | **cx-flow** |         |          |         |              |                                                                          |
@@ -195,7 +195,7 @@ ResetSet rs = preparedStatement.executeQuery();
 | profile-config    | CxProfile.json | No | Yes | No        | The file that contains the profile configuration mapping. |
 | scan-resubmit     | false          | No | Yes | Yes       | When **True**: If a scan is active for the same project, CxFlow cancels the active scan and submits a new scan. When **False**: If a scan is active for the same project, CxFlow does not submit a new scan. |
 
-### Checkmarx Environment Information
+### Checkmarx Environment Configuration
 | Config      | Default | Required | WebHook | Command Line | Notes                                                                    |
 |-------------|---------|----------|---------|--------------|--------------------------------------------------------------------------|
 | **checkmarx**     |                |    |     |           |                                                                           |
