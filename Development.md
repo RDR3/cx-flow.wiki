@@ -1,9 +1,11 @@
 [[/Images/dev1.png]]
-*Request details are mapped to a ScanRequest Object, which is referenced through every step and can have elements accessible in the bug tracker 
-  *If the request is received from a Repo Controller or Command line option for scanning the scan will be initiated in Checkmarx, and results will be retrieved once the scan is complete.  If the bug-tracker is specified as NONE, it will not wait for results, and the process is complete
-*Results are mapped from Checkmarx to a ScanResult object, and this is passed to the ResultService for processing.
-  *If a bug tracker other than JIRA, NONE, EMAIL, then the IssueService will invoke the bug-tracker that is specified that is in the bug-tracker-impl list.  This value is directly linked to the name of a spring bean that performs the logic.
+* Request details are mapped to a ScanRequest Object, which is referenced through every step and can have elements accessible in the bug tracker 
+  * If the request is received from a Repo Controller or Command line option for scanning the scan will be initiated in Checkmarx, and results will be retrieved once the scan is complete.  If the bug-tracker is specified as NONE, it will not wait for results, and the process is complete
+* Results are mapped from Checkmarx to a ScanResult object, and this is passed to the ResultService for processing.
+  * If a bug tracker other than JIRA, NONE, EMAIL, then the IssueService will invoke the bug-tracker that is specified that is in the bug-tracker-impl list.  This value is directly linked to the name of a spring bean that performs the logic.
 [[/Images/dev2.png]]
+
+
 ## Creating a Custom Bug Tracker
 1. Create a Spring Boot Service Bean that implements the following Interface: 
 ```
@@ -76,3 +78,24 @@ com.checkmarx.flow.filter | Specify any filters applied to Web Traffic flow.  Cu
 com.checkmarx.flow.custom | Contains any "custom" bean bug tracker implementations and property classes
 com.checkmarx.flow.service | Core logic.  Each Issue tracker has a Service along with a main flowService, which drives the overall flow.
 com.checkmarx.flow.utils | Utilities package
+
+### Services
+Service | Description
+------------ | -------------
+CxService | SOAP Based API Client for Checkmarx
+CxLegacyService | REST Based API Client for Checkmarx
+JiraIssueService | REST Based API Client for Jira (JRJC - Jira Java REST Client)
+GitHubService | REST Based API Client GitHub
+GitLabService | REST Based API Client GitLab
+ADOService | REST Based API Client Azure DevOps
+EmailService | Email (SMTP) client
+FlowService | Main Service driving integrations with other Service components
+
+### Controllers
+Controller | Description
+------------ | -------------
+GitHubController | Ping, Push, Pull  (TBD) event HTTP listeners
+GitLabController | Push, Merge (TBD) event HTTP listeners
+BitbucketController | Push event HTTP listener
+ADOController | Push/Pull event HTTP listener
+FlowController | Unused, but intended for Call-back implementations, rest invocation to retrieve results for a given project based on bug tracker implementation
