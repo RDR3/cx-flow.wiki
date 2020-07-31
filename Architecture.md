@@ -1,6 +1,27 @@
-## Web Service (WebHook)
+<br>[Web Service](#webservice)
+<br>[Overview](#overview)
+<br>[Load Balancing](#loadbalancing)
+<br>[Workflow](#workflow)
+<br>[Network Architecture](#network)
+<br>[Software Components](#software)
+<br>[Execution](#execution)
+<br>[Configuration](#configuration)
+<br>[Access Control](#accesscontrol)
+<br>[Defect Trackers](#defect)
+<br>[Checkmarx](#checkmarx)
+<br>[SCM Repository](#scm)
+<br>[Secrets and Credentials](#secrets)
+<br>[CxFlow](#cxflow)
+<br>[Data Elements](#data)
+<br>[Persistence](#persistence)
+<br>[Logging](#logging)
+<br>[Development](#development)
+<br>[Backlog](#backlog)
+<br>[Build/Release](#build)
+
+## <a name"webhook">Web Service (WebHook)</a>
 [[/Images/arch1.png|Architecture diagram displaying the flow from repository through CxFlow to CxSAST and Issue Tracking software]]
-## Overview
+## <a name="overview">Overview</a>
 * CxFlow listens to HTTP/S requests matching specific payloads that represent pull/merge requests and push requests.
   * Bitbucket (Server & Cloud)
   * GitHub 
@@ -39,16 +60,17 @@
     * Results are filtered
     * Results are published according to the configured feedback channel(s)
 
-### Load Balancing
+### <a name="loadbalancing">Load Balancing</a>
 CxFlow integrates easily with Load Balancing as it is stateless/RESTful and can run on any available port
 
-## Workflow
+## <a name="workflow">Workflow</a>
 Refer to the [following](https://github.com/checkmarx-ltd/cx-flow/wiki/Workflows) for additional information.
 [[/Images/arch2.png|Swimlane diagram of typical CxFlow workflow]]
-## Network Architecture
+
+## <a name="network">Network Architecture</a>
 The network architecture is divided into inbound and outbound traffic.
 
-### Inbougnd
+### Inbound
 CxFlow requires network connectivity from the SCM Repository to the specified port which it is listening on (8443 - HTTPS | 8080 - HTTP). CxFlow can filter access based on IP addresses. 
 
 **NOTE**: This functionality becomes available with the next release.
@@ -62,37 +84,37 @@ CxFlows requires access to any of the desired feedback channels over HTTP/S:
 * Pull / Merge Request Markdown Comments
 Access is required for any Checkmarx Instances
 
-## Software Components
+## <a name="software">Software Components</a>
 * Java Runtime 8 or 11
 * Gradle 5.4 (Build)
 * Spring Boot 2.1.9, Spring boot is regularly updated as part of ongoing 3rd party library maintenance
 
-## Execution
+## <a name="execution">Execution</a>
 Refer to the [detailed execution instructions](https://github.com/checkmarx-ltd/cx-flow/wiki/Execution)
 
-## Configuration
-Refer to the detailed configuration instructions
+## <a name="configuration">Configuration</a>
+Refer to the [detailed configuration instructions](https://github.com/checkmarx-ltd/cx-flow/wiki/Configuration)
 
-## Access Control
+
+## <a name="access">Access Control</a>
 This section outlines various access aspects.
 
-### Defect Trackers
+### <a name="defect">Defect Trackers</a>
 Access to the various defect management systems is provided via a service account and leverages an API token or service account credentials. Access should be granted to the appropriate service account for the desired use cases (i.e. create/update/close issue)
 
-### Checkmarx
+### <a name="checkmarx">Checkmarx</a>
 Access to Checkmarx is granted through OIDC JWT Token in the same fashion as any of the Checkmarx Plugins.  Required access is to Create teams, projects, initiate scans, retrieve results.
 
-### SCM Repository
+### <a name="scm">SCM Repository</a>
 Access to the various defect SCM Repositories (Pull Request Feedback/Repo Issues) is provided via a service account and leverages an API token or service account credentials.
 Access must be granted as well to the appropriate service account for the desired use cases (i.e. read access to all relevant sources/read access to Pull events/access to comments on pull requests)
 
-### Secrets/Credentials
-Credentials can be injected into CxFlow using several techniques according to the following resource: [https://docs.spring.io/spring-boot/docs/2.1.9.RELEASE/reference/html/boot-features-external-config.html](https://docs.spring.io/spring-boot/docs/2.1.9.RELEASE/reference/html/boot-features-external-config.html). These credentials can be encrypted leveraging Jasypt - see the following
-
-### CxFlow
+### <a name="secrets">Secrets/Credentials</a>
+Credentials can be injected into CxFlow using several techniques according to the following resource: [https://docs.spring.io/spring-boot/docs/2.1.9.RELEASE/reference/html/boot-features-external-config.html](https://docs.spring.io/spring-boot/docs/2.1.9.RELEASE/reference/html/boot-features-external-config.html). These credentials can be encrypted leveraging Jasypt
+### <a name="cxflow">CxFlow</a>
 SCM Repository events are authenticated by a shared key/token.  Each SCM provides a different mechanism to authenticate the request.  GitHub and Bitbucket Server use digital signature validation leveraging the shared key/token.  Others use a basic auth or API token header. This is specific and relative to the SCM design.
 
-## Data Elements
+## <a name="data"Data Elements</a>
 
 ### Inputs
 * CM Repository Event Details are associated with code management events.  GitHub Example: [https://developer.github.com/v3/activity/events/types/#pullrequestevent](https://developer.github.com/v3/activity/events/types/#pullrequestevent)
@@ -102,27 +124,20 @@ SCM Repository events are authenticated by a shared key/token.  Each SCM provide
 * SAST/OSA scan results
 * HTTP API Payload with Vulnerability details.  Refer to the [feedback](https://github.com/checkmarx-ltd/cx-flow/wiki/Bug-Trackers-and-Feedback-Channels) channels for details
 
-### Persistence
+### <a name="persistence">Persistence</a>
 CxFlow has no persistence layer.  It is stateless and can easily be scaled behind several LB and container orchestration technologies.  Instead, it relies on the Checkmarx and Defect management system to store defects in a meaningful way to associate projects with existing issues and defects.
 
-### Credentialsied above in the access control section.
-
-## Logging
+## <a name="logging">Logging</a>
 Logging details can be found under [Troubleshooting](https://github.com/checkmarx-ltd/cx-flow/wiki/Troubleshooting).
 Logging elements contain unique identifiers to associate all events for a specific payload/event request.  All events are logged for inbound SCM events and outbound feedback channel (defect management) events.
 
-## Development
-Refer to the following resources for further information:
-* [Development Operations](https://github.com/checkmarx-ltd/cx-flow/wiki/Development-and-Operations)
-* [Development](https://github.com/checkmarx-ltd/cx-flow/wiki/Development)
+## <a name="development">Development</a>
+Refer to the [Development](https://github.com/checkmarx-ltd/cx-flow/wiki/Development) page
 
-## Support
-Refer to [Operational Model](https://github.com/checkmarx-ltd/cx-flow/wiki/Operational-Model) for further information.
-
-## Backlog
+## <a name="backlog">Backlog</a>
 Issues and feature requests are managed [here](https://github.com/checkmarx-ts/cx-flow/issues).
 
-## Build/Release
+## <a name="build">Build/Release</a>
 Build and Release is managed via CircleCI using Gradle.  Releases are published automatically (develop branch for TS version) to 
 * **GitHub Release**: [https://github.com/checkmarx-ts/cx-flow/releases](https://github.com/checkmarx-ts/cx-flow/releases) (compile JAR)
 * **DockerHub**: [https://hub.docker.com/r/checkmarxts/cxflow](https://hub.docker.com/r/checkmarxts/cxflow)
