@@ -1,9 +1,9 @@
-*[Namespace WebHooks](#webhook)
-*[GitHub](#github)
-*[GitLab](#gitlab)
-*[Azure Devops](#azure)
-*[Bitbucket Server](#bitbucketserver)
-*[Bitbucket Cloud](#Bitbucketcloud)
+* [Namespace WebHooks](#webhook)
+* [GitHub](#github)
+* [GitLab](#gitlab)
+* [Azure Devops](#azure)
+* [Bitbucket Server](#bitbucketserver)
+* [Bitbucket Cloud](#Bitbucketcloud)
 
 
 The url/endpoint for all webhook registrations are as follows:
