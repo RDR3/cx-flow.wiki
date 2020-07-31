@@ -92,7 +92,7 @@ java -jar cx-flow-1.5.4.jar --spring.config.location="<path\to>\CxFlow\applicati
     * Click Add Webhook, there should be a checkmarx next to the hook name now
 * Open your IDE of choice. This demo will use IntelliJ
     * Check out code using Check out from Version Control, input the URL for your repo example:
-<br>https://github.com/<username\>/CxFlowGithub
+<br>[https://github.com/<username\>/CxFlowGithub](http://github.com)
     * Open README.md and add a line, example: CxFlowMasterPush-Test1
     * Commit to local git repo and push to origin with comments by clicking the following: VCS > Git > Commit File enter a message like CxFlow push to a protected branch
     * Click commit and push
@@ -100,7 +100,8 @@ java -jar cx-flow-1.5.4.jar --spring.config.location="<path\to>\CxFlow\applicati
 * Navigate to the Checkmarx web portal. You should see a new scan in the CxSAST queue
 <br>Notice the project name is the RepoName-Branch
 <br>Notice the team is the Github organization. This is set by the team line in the .yml file. It auto creates a team if it does not exist. This can be overridden in the config file with the multi-tenant setting. Please see the CxFlow configuration page for more information.
-* When the scan finishes, you should see issues on the Issue tab of your Github repo [https://github.com/<username\>/CxFlowGithub/issues](http://github.com/)
+* When the scan finishes, you should see issues on the Issue tab of your Github repo 
+<br>[https://github.com/<username\>/CxFlowGithub/issues](http://github.com/)
 * Examine the following issue CX SQL_Injection @ roost/basket.jsp [master]
 * Open the Checkmarx link and examine the finding
 * We will now trigger CxFlow from a Pull Request to a protected branch, from branch security-fix to master
