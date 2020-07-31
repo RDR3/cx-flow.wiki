@@ -406,7 +406,7 @@ For **Pull/Merge** - if a request is made to pull/merge code into one of the lis
 
 For **Push**, the findings are published according to the specified bug-tracker in the main or overridden configuration - i.e. JSON/CSV/XML output or Jira defect.
 
-For additional information, refer to the workflow for [WebHooks](https://checkmarx.atlassian.net/wiki/spaces/PTS/pages/1276019228/Cx+Flow+Workflows).
+For additional information, refer to the workflow for [WebHooks](https://github.com/checkmarx-ltd/cx-flow/wiki/Workflows).
 
 ### <a name="code">WebHook URL Parameters - Code</a>
 ```
@@ -635,4 +635,4 @@ The following BugTrackers / Feedback Channels are currently available:
 * Azure
 * Jira
 
-Refer to the [Bug Tracker documentation](https://checkmarx.atlassian.net/wiki/spaces/PTS/pages/1276543114) for further information.
+Refer to the [Bug Tracker documentation](https://github.com/checkmarx-ltd/cx-flow/wiki/Bug-Trackers-and-Feedback-Channels) for further information.
