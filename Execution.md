@@ -1,4 +1,10 @@
-## WebHook
+* [WebHook](#webhook)
+* [Docker](#docker)
+* [Command Line](#command)
+* [Parse](#parse)
+* [Batch](#batch)
+
+## <a name="webhook">WebHook</a>
 Refer to [Webhook Registration](https://github.com/RDR3/cx-flow/wiki/WebHook-Registration) for instructions on registering for WebHooks.
 <br>**Note Once this wiki moves to checkmarx-ltd the above link needs to be adjusted and this note can be deleted**
 To launch the WebHook WebService, select the [relevant jar file](https://checkmarx.atlassian.net/wiki/spaces/PTS/pages/1276182538/Building+CxFlow+from+Source) and run the following command:
@@ -9,7 +15,7 @@ The relevant configuration is determined by the **application.yml** file that re
 
 `java -jar cx-flow-<ver>.jar --spring.config.location=/path/to/application.yml --web`
 
-### Docker
+## <a name="docker">Docker</a>
 The CxFlow docker images on Docker Hub [checkmarxts/cxflow](https://hub.docker.com/r/checkmarxts/cxflow) contain the latest and previous versions of CxFlow.
 
 ```
@@ -41,7 +47,7 @@ JIRA_PROJECT=SS
 
 **Note**:  In order to highly customize the yaml configuration for CxFlow in a Docker environment, use this docker image as a base and add custom configuration.  Alternatively build from source (Docker files are found in the git repository).
 
-## Command Line
+## <a name="command">Command Line</a>
 CxFlow can be integrated via command line using several ways. The table below lists command line arguments and flags to help drive the different execution flows and overrides.
 
 | Option | Description |
@@ -67,7 +73,7 @@ CxFlow can be integrated via command line using several ways. The table below li
 | `--offline` | If this flag is raised, the Checkmarx instance is not contacted.  This means that no issue description is provided and Checkmarx custom fields cannot be used |
 | `blocksysexit` | Optional: Mainly for build/test purposes. Avoid `System.exit()` in the code and exit with java exception |
 
-### Parse
+## <a name="parse">Parse</a>
 
 ```
 java -jar cx-flow-<ver>.jar  \
@@ -80,11 +86,11 @@ java -jar cx-flow-<ver>.jar  \
 --f=Checkmarx/Reports/ScanReport.xml
 ```
 
-### Batch
-#### Entire Instance
+## <a name="batch">Batch</a>
+### Entire Instance
 `java -jar cx-flow-<ver>.jar --batch`
 
-#### Specific Team
+### Specific Team
 `java -jar cx-flow-<ver>.jar --batch --cx-team="CxServer\SP\Checkmarx\development"`
 
 ### Single Project
