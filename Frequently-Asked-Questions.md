@@ -56,7 +56,7 @@ Professional Services has created an easy-to-use CxFlow Demo Instance (sub-proje
 
 ## Q: Is CxFlow open source?
 Yes. The code can be found [here](https://github.com/checkmarx-ts/cx-flow). Connect to preview 
-**Note**: CxFlow is a technical solution. Although it is open source and available for anyone to deploy, Checkmarx recommends and supports installations assisted by Checkmarx Professional Services
+<br>**Note**: CxFlow is a technical solution. Although it is open source and available for anyone to deploy, Checkmarx recommends and supports installations assisted by Checkmarx Professional Services
 
 ## Q: Has CxFlow been security tested and scanned for known vulnerabilities?
 Yes. CxFlow has undergone multiple test runs at several stages with various testing tools.
@@ -77,15 +77,13 @@ Please see the labs section detailed here:
 Overrides can be used at the WebHook level and config as code can be added to the individual repos.
 
 [CxFlow Configuration](https://github.com/checkmarx-ltd/cx-flow/wiki/Configuration)
-<br>**Note Once this wiki moves to checkmarx-ltd the links above need to be adjusted and this note can be deleted**
-
 [Config As Code]
 
 ## Q: Can a single yaml file be used to connect to multiple defect tracking systems?
 Yes - with the limitation of one Jira instance. Please see the lab _____ here:
 
 ## Q: How do you manage the project creation within CxSAST when running CxFlow in WebHook mode?
-Overrides can be used to assign the same name to multiple projects.  Alternatively, a groovy script can be used to help decide on project names and if it should be scanned. Refer also to [CxFlow Configuration](https://checkmarx.atlassian.net/wiki/spaces/PTS/pages/1276641334/CxFlow+Configuration#CxFlowConfiguration-WebHookURLOverrideParameters-Details(relatedtoabove)) 
+Overrides can be used to assign the same name to multiple projects.  Alternatively, a groovy script can be used to help decide on project names and if it should be scanned. Refer also to [CxFlow Configuration](https://github.com/checkmarx-ltd/cx-flow/wiki/Configuration)
 
 ## Q: If a customer uses global WebHooks, can they exclude specific projects from being scanned? 
 Yes, this can be performed with overrides & config as code linked above.
