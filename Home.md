@@ -67,7 +67,7 @@ github:
 1. If following this guide for demo purposes, you can use ngrok to generate a resolvable address for your CxSAST manager. This guide includes ngrok in its examples
   1. Download ngrok from https://ngrok.com/download and unzip to the CxFlow folder
   1. Start ngrok on port 8982 by opening CMD and entering the following command:
-<br>```
+<br> ```
 ngrok http 8982
 ```
 1. Create an account at www.github.com
