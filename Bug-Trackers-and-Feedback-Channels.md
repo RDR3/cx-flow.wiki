@@ -1,4 +1,21 @@
-##  Understanding the Data
+* [Understanding the Data](#data)
+* [Jira](#jira)
+  * [Priorities](#priorities)
+  * [Transitions](#transitions)
+  * [Fields](#fields)
+* [Custom Bug trackers](#custom)
+* [Azure DevOps Work Items](#azure)
+* [GitLab Issues](#gitlab)
+* [GitLab Security Dashbaord](#dashboard)
+* [GitHub Issues](#github)
+* [Rally Issues](#rally)
+* [Service Now](#service)
+* [CxXML](#cxxml)
+* [Json](#json)
+* [CSV](#csv)
+* [NONE|WAIT](#none)
+
+##  <a name="data">Understanding the Data</a>
 Checkmarx results are processed according to the following [scheme](https://checkmarx.atlassian.net/wiki/download/attachments/1276543114/cx.xsd?version=1&modificationDate=1557257271078&cacheVersion=1&api=v2).
 
 The breakdown of the XML includes the following:
@@ -9,10 +26,7 @@ Issues are filtered based on the criteria found in the main configuration of CxF
 
 The best fix location would be a more appropriate value to track, which is currently unavailable.
 
-### False Positives
-The feedback channels are representing only.
-
-### Jira
+## <a name="jira">Jira</a>
 Jira has the most complex configuration use case as it supports a variety of custom fields, custom workflows and custom transitions.
 
 ```
@@ -62,7 +76,7 @@ jira:
        jira-default-value: XXXXX
 ```
 
-#### Priorities
+### <a name="priorities">Priorities</a>
 ```
 priorities:
   High: High
@@ -73,7 +87,7 @@ priorities:
 
 The value on the left side reflects the Checkmarx severity. The value to the right reflects the priority assigned to the respective issue in Jira.
 
-#### Transitions
+### <a name="transitions">Transitions</a>
 It is very important that issues driven by CxFlow have the ability to transition to and from the open or close transition states regardless of what state the issue is in.  In the event that an issue cannot use the appropriate transition defined, it will fail.
 ```
 open-transition: In Review`
@@ -91,7 +105,7 @@ closed-status:`
 * open-status → this is a list of the available status an issue can be in that indicate the issue is still in **open** state according to Jira
 * closed-status → this is a list of the available status an issue can be in that indicate the issue is still in **closed** state according to Jira
 
-#### Fields
+### <a name="fields"> Fields</a>
 * **type**
   * **static**: Used for static values (specifically requires a jira-default-value to be provided)
   * **cx**: Used to map specific Checkmarx Custom Field values
@@ -126,7 +140,7 @@ similarity-id - Cx Similarity ID
   * _security_ (used for issue security levels)
 * **jira-default-value** - Static value if no value can be determined for the respective field (Optional)
 
-## Custom Bug Trackers
+## <a name="custom">Custom Bug Trackers</a>
 Refer to the [development section](https://github.com/checkmarx-ltd/cx-flow/wiki/Development) for the implementation approach.
 To use one of the Custom Bug Trackers, the cx-flow tag within the application yaml config must have the specified Spring Boot bean under `bug-tracker-impl`:
 
@@ -151,11 +165,11 @@ Valid options for `bug-tracker-impl` are currently the following ones:
 * Azure
 * GitLabDashboard
 
-## Azure DevOps WorkItems
+## <a name="azure">Azure DevOps WorkItems</a>
 Azure DevOps workitems only supports an issue body/description.  Custom/template field values are not available at present.  The available issue-type values are built/tested around issue and impediment (Scrum)
 [[/Images/bug1.png|Screenshot of Azure Devop work item]]
 
-## GitLab Issues
+## <a name="gitlab">GitLab Issues</a>
 GitLab Issues leverages the same configuration as specified for WebHook listeners → API token (**token**) and valid urls are required
 
 ```
@@ -169,7 +183,7 @@ gitlab:
 ```
 [[/Images/bug2.png|Screenshot of GitLab issue]]
 
-## GitLab Security Dashboard
+## <a name="dashboard">GitLab Security Dashboard</a>
 
 ```
 cx-flow:
@@ -187,7 +201,7 @@ gitlab:
 ```
 [[/Images/bug3.png|Screenshot of GitLab dashboard]]
 
-## GitHub Issues
+## <a name="github">GitHub Issues</a>
 GitHub Issues leverages the same configuration as specified for WebHook listeners → API token (**token**) and valid URLs are required.
 ```
 github:
@@ -200,7 +214,7 @@ github:
 ```
 [[/Images/bug4.png|Screenshot of GitHub issue]]
 
-## Rally Issues
+## <a name="rally">Rally Issues</a>
 Rally Issues require the configuration displayed below. In addition to the API security token the Rally API requires that you provide both a project ID and a work space ID. The Rally plugin uses tags to track defects.
 ```
 rally:
@@ -239,10 +253,10 @@ From that dialog box, just name your key and provide it with **Full Access**:
 
 The API key is created and the token appears on the API Keys screen. Now you have all the required information to configure the Rally bug tracker.
 
-##Service Now
+## <a name="service">Service Now</a>
 Integration with Incident records: Coming soon.
 
-## CxXML
+## <a name="cxxml">CxXML</a>
 The XML bug-tracker (defined as CxXml) is useful, if you want to retrieve the latest scan results per project (batch mode) from Checkmarx per project, Team, or the entire instance.  This is the original XML report provided by Checkmarx.  
 
 **Note**: The Checkmarx config block must specify `preserve-xml` as `true` for this feedback type.
@@ -258,7 +272,7 @@ cx-xml:
 
 The file system path as well as the file naming format is required.
 
-## Json
+## <a name="json">Json</a>
 The JSON bug-tracker (defined as Json), is useful if you would like to retrieve all of the latest scan results per project (batch mode) from Checkmarx per project, Team, or entire instance.  This is the JSON representation of the ScanResults object, which include issues based on the filtering specified in the main config block (cx-flow).
 ```
 json:
@@ -285,6 +299,6 @@ The file system path and the file naming format are required.
 **[TIMESTAMP]** → Current timestamp (yyyyMMdd.HHmmss format)
 
 
-## NONE | WAIT
+## <a name="none">NONE | WAIT</a>
 If you want to trigger scans asynchronously, use **NONE**
 If you want to trigger scans, but wait for feedback | summary console output, use **WAIT | wait**
