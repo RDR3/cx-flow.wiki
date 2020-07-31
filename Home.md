@@ -100,7 +100,7 @@ java -jar cx-flow-1.5.4.jar --spring.config.location="<path\to>\CxFlow\applicati
 * Navigate to the Checkmarx web portal. You should see a new scan in the CxSAST queue
 <br>Notice the project name is the RepoName-Branch
 <br>Notice the team is the Github organization. This is set by the team line in the .yml file. It auto creates a team if it does not exist. This can be overridden in the config file with the multi-tenant setting. Please see the CxFlow configuration page for more information.
-* When the scan finishes, you should see issues on the Issue tab of your Github repo https://github.com/\<username\>/CxFlowGithub/issues
+* When the scan finishes, you should see issues on the Issue tab of your Github repo https://github.com/<username\>/CxFlowGithub/issues
 * Examine the following issue CX SQL_Injection @ roost/basket.jsp [master]
 * Open the Checkmarx link and examine the finding
 * We will now trigger CxFlow from a Pull Request to a protected branch, from branch security-fix to master
