@@ -1,5 +1,7 @@
 CxSCA scans can be triggered based on WebHooks using CxFlow. 
-For instructions on registering CxFlow to WebHook, refer to [WebHook Registration](https://checkmarx.atlassian.net/wiki/spaces/PTS/pages/1277722692/WebHook+Registration?atlOrigin=eyJpIjoiZGZmOTc5NmMxMDcyNDIzZTkwM2FhZDY1MmE3YjI0NWQiLCJwIjoiYyJ9).
+For instructions on registering CxFlow to WebHook, refer to [WebHook Registration](
+https://github.com/RDR3/cx-flow/wiki/WebHook-Registration).
+<br>**Note**
 
 ## Adding the CxSCA Configuration
 Select the vulnerability scanner by adding the following property to the CxFlow section. You can choose to trigger a CxSAST scan a CxSCA scan or both. The example below has been set to trigger both CxSCA and CxSAST.
