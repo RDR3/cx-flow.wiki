@@ -46,7 +46,7 @@ The table below lists all the supported integrations, features and states the re
 | **Rally** | Issue Tracking | >= 1.5.3 |
 
 ## Q: What are the requirements for CxFlow?
-Refer to [Pre-Requisites and Requirements\(https://github.com/checkmarx-ltd/cx-flow/wiki/Prerequisites-and-Requirements) 
+Refer to [Pre-Requisites and Requirements](https://github.com/checkmarx-ltd/cx-flow/wiki/Prerequisites-and-Requirements) 
 
 ## Q: When are Issues created from CxFlow into a Defect Tracking system?
 Issues are only created when a Push event into a protected branch occurs. When a Pull/Merge Request is created (and CxFlow scans the new code), the vulnerability information is displayed in the Pull/Merge Request comments and does NOT create issues in the defect tracking system.
@@ -76,9 +76,10 @@ Please see the labs section detailed here:
 ## Q: How does CxFlow work with multiple GitHub organizations or multiple JIRA projects? 
 Overrides can be used at the WebHook level and config as code can be added to the individual repos.
 
-[CxFlow Configuration](https://checkmarx.atlassian.net/wiki/spaces/PTS/pages/1276641334/CxFlow+Configuration#CxFlowConfiguration-WebHookURLOverrideParameters-Details(relatedtoabove))
+[CxFlow Configuration](https://github.com/checkmarx-ltd/cx-flow/wiki/Configuration)
+<br>**Note Once this wiki moves to checkmarx-ltd the links above need to be adjusted and this note can be deleted**
 
-[Config As Code](https://checkmarx.atlassian.net/wiki/spaces/PTS/pages/1360560195/Config+As+Code)
+[Config As Code]
 
 ## Q: Can a single yaml file be used to connect to multiple defect tracking systems?
 Yes - with the limitation of one Jira instance. Please see the lab _____ here:
