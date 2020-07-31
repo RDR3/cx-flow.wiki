@@ -119,7 +119,7 @@ preparedStatement.setString(1, basketId);
 ResetSet rs = preparedStatement.executeQuery();
 ```
 * add the following to line 7 to import the correct package
-```Java
+```
 <%@ page import="java.sql.PreparedStatement" %>
 ```
 * Save the file, commit to the local repo and push to origin:
