@@ -139,8 +139,10 @@ ResetSet rs = preparedStatement.executeQuery();
 * In Github Issues there will be one fewer vulnerability
 * In the Checkmarx web portal, the CxFlowGithub-master project will now have both solved and recurrent issues. 
 
-##Configuration Details
-**Note** This information is duplicated on the Configuration page
+## Configuration Details
+<br>**Note** This information is duplicated on the Configuration page
+
+
 | Config      | Default | Required | WebHook | Command Line | Notes                                                                    |
 |-------------|---------|----------|---------|--------------|--------------------------------------------------------------------------|
 | **server**  |         |          |         |              |                                                                          |
