@@ -1,11 +1,17 @@
 # CxFlow
 [[/Images/cxLogo.PNG]]
-[What is it?](whatisit)
-
+<br>[What is it?](#whatisit)
+<br>[Quick Start](#quickstart)
+<br>[Configuration](#configuration)
+<br>[Server Configuration](#serverconfiguration)
+<br>[CxFlow Configuration](#cxflowconfiguration)
+<br>[Checkmarx Environment Configuration](#checkmarxenvironmentconfiguration)
+<br>[Gotchas!](#gotchas)
+<br>
 ## <a name="whatisit">What is it?</a>
 CxFlow is a springboot application that can run anywhere Java is installed. CxFlow glues together Checkmarx CxSAST, CxSCA, and CxOSA scans with feedback to issue tracking systems via webhooks triggered by SCM events. CxFlow can also run as a CLI tool embedded in CI/CD pipelines. 
 
-## Quick Start
+## <a name=quickstart">Quick Start</a>
 This quick start guide describes how to trigger a CxSAST scan on a Pull Request and a Push to a protected Github branch. Pushes to a protected branch will create GitHub Issues from the scan results.
 
 Requirements:
@@ -141,16 +147,16 @@ ResetSet rs = preparedStatement.executeQuery();
 * In Github Issues there will be one fewer vulnerability
 * In the Checkmarx web portal, the CxFlowGithub-master project will now have both solved and recurrent issues. 
 
-## Configuration Details
+## <a name="configuration">Configuration Details</a>
 <br>**Note** This information is duplicated on the Configuration page
 
-### Server Configuration
+### <a name="serverconfiguration">Server Configuration</a>
 | Config      | Default | Required | WebHook | Command Line | Notes                                                                    |
 |-------------|---------|----------|---------|--------------|--------------------------------------------------------------------------|
 | **server**  |         |          |         |              |                                                                          |
 | port        | 8080    | No       | Yes     | No           | The default value is 8080 unless an environment variable port is defined |
 
-### CxFlow Configuration
+### <a name="cxflowconfiguration">CxFlow Configuration</a>
 | Config      | Default | Required | WebHook | Command Line | Notes                                                                    |
 |-------------|---------|----------|---------|--------------|--------------------------------------------------------------------------|
 | **cx-flow** |         |          |         |              |                                                                          |
@@ -197,7 +203,7 @@ ResetSet rs = preparedStatement.executeQuery();
 | profile-config    | CxProfile.json | No | Yes | No        | The file that contains the profile configuration mapping. |
 | scan-resubmit     | false          | No | Yes | Yes       | When **True**: If a scan is active for the same project, CxFlow cancels the active scan and submits a new scan. When **False**: If a scan is active for the same project, CxFlow does not submit a new scan. |
 
-### Checkmarx Environment Configuration
+### <a name="checkmarxenvironmentconfiguration">Checkmarx Environment Configuration</a>
 | Config      | Default | Required | WebHook | Command Line | Notes                                                                    |
 |-------------|---------|----------|---------|--------------|--------------------------------------------------------------------------|
 | **checkmarx**     |                |    |     |           |                                                                           |
@@ -224,3 +230,9 @@ ResetSet rs = preparedStatement.executeQuery();
 
 No* = Default is applied
 
+## <a name="gotchas">Gotchas!</a>
+<br>* Make sure the path to Git is configured in the Checkmarx web portal under Settings > Application Settings > General
+<br>* The guides here were written for CxSAST version 8.9. For version 9.0+ please see the 9.0 update page. For example, team path now uses / instead of \
+<br>* Tokens have a maximum lifespan of 365 days. Having a secret rotation cycle in place is an important practice
+<br>* It is important to choose an encryption algorithm appropriate for your deployment 
+<br>* The automatic team name creation and assignment can be overwritten using the multi-tenant parameter in the .yml file
