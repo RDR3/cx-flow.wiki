@@ -1,5 +1,6 @@
 ## WebHook
-Refer to [Webhhok Registration](https://checkmarx.atlassian.net/wiki/spaces/PTS/pages/1277722692/WebHook+Registration) for instructions on registering for WebHooks.
+Refer to [Webhook Registration](https://github.com/RDR3/cx-flow/wiki/WebHook-Registration) for instructions on registering for WebHooks.
+<br>**Note Once this wiki moves to checkmarx-ltd the above link needs to be adjusted and this note can be deleted**
 To launch the WebHook WebService, select the [relevant jar file](https://checkmarx.atlassian.net/wiki/spaces/PTS/pages/1276182538/Building+CxFlow+from+Source) and run the following command:
 
 `java -jar cx-flow-<ver>.jar`
