@@ -19,7 +19,7 @@
 <br>[Backlog](#backlog)
 <br>[Build/Release](#build)
 
-## <a name"webhook">Web Service (WebHook)</a>
+## <a name="webhook">Web Service (WebHook)</a>
 [[/Images/arch1.png|Architecture diagram displaying the flow from repository through CxFlow to CxSAST and Issue Tracking software]]
 ## <a name="overview">Overview</a>
 * CxFlow listens to HTTP/S requests matching specific payloads that represent pull/merge requests and push requests.
@@ -96,7 +96,7 @@ Refer to the [detailed execution instructions](https://github.com/checkmarx-ltd/
 Refer to the [detailed configuration instructions](https://github.com/checkmarx-ltd/cx-flow/wiki/Configuration)
 
 
-## <a name="access">Access Control</a>
+## <a name="accesscontrol">Access Control</a>
 This section outlines various access aspects.
 
 ### <a name="defect">Defect Trackers</a>
@@ -114,7 +114,7 @@ Credentials can be injected into CxFlow using several techniques according to th
 ### <a name="cxflow">CxFlow</a>
 SCM Repository events are authenticated by a shared key/token.  Each SCM provides a different mechanism to authenticate the request.  GitHub and Bitbucket Server use digital signature validation leveraging the shared key/token.  Others use a basic auth or API token header. This is specific and relative to the SCM design.
 
-## <a name="data"Data Elements</a>
+## <a name="data">Data Elements</a>
 
 ### Inputs
 * CM Repository Event Details are associated with code management events.  GitHub Example: [https://developer.github.com/v3/activity/events/types/#pullrequestevent](https://developer.github.com/v3/activity/events/types/#pullrequestevent)
