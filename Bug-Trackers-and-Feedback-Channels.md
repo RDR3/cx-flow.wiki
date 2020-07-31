@@ -282,6 +282,19 @@ json:
 
 The file system path and the file naming format are required.
 
+## <a name="csv">CSV</a>
+```
+checkmarx:
+  ...
+  ...
+    preserve-xml: true
+ 
+cx-xml:
+  file-name-format: "[NAMESPACE]-[REPO]-[BRANCH]-[TIME].xml"
+  data-folder: "C:\\tmp"
+```
+The file system path and the file naming format are required.
+
 **NOTE**: All of the file based outputs have a file-name-format attribute, which allows for dynamic naming substitution.  File name follows a substitution pattern with the following elements:
 
 **[APP]** → Application
