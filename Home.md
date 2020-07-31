@@ -11,7 +11,7 @@
 ## <a name="whatisit">What is it?</a>
 CxFlow is a springboot application that can run anywhere Java is installed. CxFlow glues together Checkmarx CxSAST, CxSCA, and CxOSA scans with feedback to issue tracking systems via webhooks triggered by SCM events. CxFlow can also run as a CLI tool embedded in CI/CD pipelines. 
 
-## <a name=quickstart">Quick Start</a>
+## <a name="quickstart">Quick Start</a>
 This quick start guide describes how to trigger a CxSAST scan on a Pull Request and a Push to a protected Github branch. Pushes to a protected branch will create GitHub Issues from the scan results.
 
 Requirements:
@@ -232,7 +232,7 @@ No* = Default is applied
 
 ## <a name="gotchas">Gotchas!</a>
 <br>* Make sure the path to Git is configured in the Checkmarx web portal under Settings > Application Settings > General
-<br>* The guides here were written for CxSAST version 8.9. For version 9.0+ please see the 9.0 update page. For example, team path now uses / instead of \
+<br>* The guides here were written for CxSAST version 8.9. For version 9.0+ please see the 9.0 update page. For example, team path now uses / instead of \\
 <br>* Tokens have a maximum lifespan of 365 days. Having a secret rotation cycle in place is an important practice
 <br>* It is important to choose an encryption algorithm appropriate for your deployment 
 <br>* The automatic team name creation and assignment can be overwritten using the multi-tenant parameter in the .yml file
