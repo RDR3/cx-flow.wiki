@@ -5,29 +5,23 @@ https://github.com/RDR3/cx-flow/wiki/WebHook-Registration).
 
 ## Adding the CxSCA Configuration
 Select the vulnerability scanner by adding the following property to the CxFlow section. You can choose to trigger a CxSAST scan a CxSCA scan or both. The example below has been set to trigger both CxSCA and CxSAST.
-
-`enabled-vulnerability-scanners:`
-> `- sca`
-
-> `- sast`
-
+```
+enabled-vulnerability-scanners:
+    - sca
+    - sast
+```
 [[/Images/SCA1.png|YML example demonstrating enabled vulnerability scanners]]
 
 In addition, add a CxSCA section with the following properties:
-
-`sca:`
-
-> `appUrl: [https://sca.scacheckmarx.com](https://sca.scacheckmarx.com)`
-
-> `apiUrl: [https://api.scacheckmarx.com](https://api.scacheckmarx.com)`
-
-> `accessControlUrl: [https://platform.checkmarx.net](https://platform.checkmarx.net)`
-
-> `tenant: your tenant name`
-
-> `username: userxx`
-
-> `password: pasxx`
+```
+sca:
+  appUrl: [https://sca.scacheckmarx.com](https://sca.scacheckmarx.com)
+  apiUrl: [https://api.scacheckmarx.com](https://api.scacheckmarx.com)
+  accessControlUrl: [https://platform.checkmarx.net](https://platform.checkmarx.net)
+  tenant: your tenant name
+  username: userxx
+  password: pasxx
+```
 
 [[/Images/SCA2.png|YML SCA example]]
 
@@ -35,13 +29,14 @@ In addition, add a CxSCA section with the following properties:
 CxFlow can open Jira tickets according to the CxSCA scan results.
 Currently, CxFlow opens a limitation per vulnerability severity found in a package.
 
-**+++ The section below is till under development +++**
+**+++ The section below is still under development +++**
 
 CxFlow opens a separate ticket for each vulnerability type found in a package of a specific project.
 
 The ticket is structured as follows:
+```
 <Severity> Risk Vulnerability:  <**vulnerabilityId**> in <**package name and version**> @ <**Repo.branch**>
-
+```
 CxFlow SCA scans Jira's tickets based on both **vulnerabilityId & PackageId**.
 
 This means that each vulnerabilityId with a different packageId has its own ticket.
