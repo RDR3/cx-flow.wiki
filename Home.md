@@ -92,7 +92,7 @@ java -jar cx-flow-1.5.4.jar --spring.config.location="<path\to>\CxFlow\applicati
     * Click Add Webhook, there should be a checkmarx next to the hook name now
 * Open your IDE of choice. This demo will use IntelliJ
     * Check out code using Check out from Version Control, input the URL for your repo example:
-<br>https://github.com/\<username\>/CxFlowGithub
+<br>https://github.com/<username\>/CxFlowGithub
     * Open README.md and add a line, example: CxFlowMasterPush-Test1
     * Commit to local git repo and push to origin with comments by clicking the following: VCS > Git > Commit File enter a message like CxFlow push to a protected branch
     * Click commit and push
