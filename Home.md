@@ -67,39 +67,39 @@ github:
 1. If following this guide for demo purposes, you can use ngrok to generate a resolvable address for your CxSAST manager. This guide includes ngrok in its examples
   1. Download ngrok from https://ngrok.com/download and unzip to the CxFlow folder
   1. Start ngrok on port 8982 by opening CMD and entering the following command:
-<br> ```
+```
 ngrok http 8982
 ```
 1. Create an account at www.github.com
 1. Create a public repository titled CxFlowGithub
-1. Import code from your favorite small demo codebase on github. This guide will use https://github.com/psiinon/bodgeit
+1. Import code from your favorite small demo codebase on github. This guide will use <br>https://github.com/psiinon/bodgeit
 1. Create a token by clicking on your profile in upper right corner > settings
-1. Click Developer settings > Personal Access Tokens > Generate New Token
-1. Give the token a name, for example cxFlow-minimal, and both repo:status and public_repo scopes. 
-1. Ensure "Issues" are enabled on the project Settings > Options > Features > Issues
+  1. Click Developer settings > Personal Access Tokens > Generate New Token
+  1. Give the token a name, for example cxFlow-minimal, and both repo:status and public_repo scopes. 
+  1. Ensure "Issues" are enabled on the project Settings > Options > Features > Issues
 [[/Images/guide1.png|Example name and scope for GitHub token]]
-1. Copy this token and keep it safe. It should be posted into the token \<\> of the application.yml
+  1. Copy this token and keep it safe. It should be posted into the token \<\> of the application.yml
 1. Once the .yml is completely filled out, start CxFlow in webhook mode by opening CMD prompt/shell, navigate to your CxFlow directory (created above) and entering the following, after updating the path\to\CxFlow folder:
 ```
 java -jar cx-flow-1.5.4.jar --spring.config.location="<path\to>\CxFlow\application.yml" --web
 ```
 1. Create a webhook by selecting your profile and selecting the repo you just created
-1. Navigate to Settings > Webhooks > Add Webhook and fill in the details
-Payload URL | ngrok example: http://4d91e7ed.ngrok.io
-Content type | application/json
-Secret | Webhook token from .yml file, in this example 12345
-Select Events | Pull Requests, Pushes
-1. Click Add Webhook, there should be a checkmarx next to the hook name now
+  1. Navigate to Settings > Webhooks > Add Webhook and fill in the details
+    1. Payload URL: ngrok example: http://4d91e7ed.ngrok.io
+    1. Content type:  application/json
+    1. Secret: Webhook token from .yml file, in this example 12345
+    1. Select Events:  Pull Requests, Pushes
+  1. Click Add Webhook, there should be a checkmarx next to the hook name now
 1. Open your IDE of choice. This demo will use IntelliJ
-1. Check out code using Check out from Version Control, input the URL for your repo example:
-https://github.com/\<username\>/CxFlowGithub
-1. Open README.md and add a line, example: CxFlowMasterPush-Test1
-1. Commit to local git repo and push to origin with comments by clicking the following: VCS > Git > Commit File enter a message like CxFlow push to a protected branch
-1. Click commit and push
-1. Click Push and enter Github credentials on popup. Username is your username, password is the token you created above.
-1. Navigate to the CxSAST web portal. You should see a new scan in the CxSAST queue
-Notice the project name is the RepoName-Branch
-Notice the team is the Github organization. This is set by the team line in the .yml file. It auto creates a team if it does not exist. This can be overridden in the config file with the multi-tenant setting. Please see the CxFlow configuration page for more information.
+  1. Check out code using Check out from Version Control, input the URL for your repo example:
+<br>https://github.com/\<username\>/CxFlowGithub
+  1. Open README.md and add a line, example: CxFlowMasterPush-Test1
+  1. Commit to local git repo and push to origin with comments by clicking the following: VCS > Git > Commit File enter a message like CxFlow push to a protected branch
+  1. Click commit and push
+  1. Click Push and enter Github credentials on popup. Username is your username, password is the token you created above.
+1. Navigate to the Checkmarx web portal. You should see a new scan in the CxSAST queue
+<br>Notice the project name is the RepoName-Branch
+<br>Notice the team is the Github organization. This is set by the team line in the .yml file. It auto creates a team if it does not exist. This can be overridden in the config file with the multi-tenant setting. Please see the CxFlow configuration page for more information.
 1. When the scan finishes, you should see issues on the Issue tab of your Github repo https://github.com/\<username\>/CxFlowGithub/issues
 1. Examine the following issue CX SQL_Injection @ roost/basket.jsp [master]
 1. Open the Checkmarx link and examine the finding
@@ -125,6 +125,15 @@ ResetSet rs = preparedStatement.executeQuery();
   1. File > Save All
   1. VCS > Git > Commit File and add commit message like added prepared statement on line 55
   1. Click Commit and Push, then Push
+1. Navigate to Github
+  1. Navigate to Pull Requests
+  1. Click Compare and Pull Request > Create Pull Request
+  1. Alternatively you can create the pull request through the IDE. In IntelliJ click VCS > Create Pull Request
 1. In Github there will be some checks that have not finished yet - Checkmarx Scan
-
-
+1. In the Checkmarx web portal there will be a new CxSAST scan where the project name is RepoName-Branch
+  1. Once the scan finished you can see the post in the Github merge pull request comments with all the vulnerabilites found
+  1. The basket.jsp SQLi is gone
+  1. Click Merge Pull Request > Confirm Merge to accept the risk CxSAST has posted in the comments
+1. After confirming the pull request, there will be a new CxSAST scan in the Checkmarx web portal for the master branch
+1. In Github Issues there will be one fewer vulnerability
+1. In the Checkmarx web portal, the CxFlowGithub-master project will now have both solved and recurrent issues. 
