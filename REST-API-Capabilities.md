@@ -31,7 +31,7 @@ Content-Type: application/json
 #### Authentication Failure
 If the expected and provided API keys do not match, the CxFlow server will respond with HTTP 403 Forbidden.
 
-### < a name="getscanresults">GET /scanresults</a>
+### <a name="getscanresults">GET /scanresults</a>
 CxFlow provides a REST API to retrieve the Checkmarx Scan Results and return it as a JSON string. The endpoint requires the projectName as well as the teamPath query parameters. 
 <br>The endpoint always fetches the latest scan results for the requested project.
 ```
