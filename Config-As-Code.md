@@ -177,7 +177,7 @@ Example Config As Code:
 
 ```
 
-## <a name="automatedcodeprofiling>Automated Code Profiling</a>
+## <a name="automatedcodeprofiling">Automated Code Profiling</a>
 Again, Config As Code is currently only implemented Github and GitLab Webhook execution
 
 [[/Images/automatedWorkflow1.png|Automated code profiling workflow diagram]]
@@ -212,7 +212,7 @@ Again, Config As Code is currently only implemented Github and GitLab Webhook ex
         * Results will be filtered
         * Results will be published according to the configured feedback channel(s)
 
-## <a name="automatedprofileconfiguration">Automated Profile configuration</a>
+## <a name="automatedprofileconfiguration">Automated Profile Configuration</a>
 Default file is CxProfile.json unless provided as an override in the configuration yaml for CxFlow
 
 The configuration is evaluated in order found within the file, and upon meeting the first match based on the criteria, the preset is selected.  
