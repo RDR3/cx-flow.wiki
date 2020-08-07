@@ -22,10 +22,10 @@ For .Net Core: Execute the following command in Powershell:
 dotnet --version
 ```
 
-### <a name="two">Step 2>
+### <a name="two">Step 2</a>
 Rename the WinSW.NET.x.exe to CxFlow.exe
 
-### <a name="three">Step 3>
+### <a name="three">Step 3</a>
 Move the CxFlow.exe to the directory where the CxFlow executable jar resides.
 
 ### <a name="four">Step 4</a>
