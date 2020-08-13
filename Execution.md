@@ -5,9 +5,8 @@
 * [Batch](#batch)
 
 ## <a name="webhook">WebHook</a>
-Refer to [Webhook Registration](https://github.com/RDR3/cx-flow/wiki/WebHook-Registration) for instructions on registering for WebHooks.
-To launch the WebHook WebService, select the [relevant jar file](https://github.com/RDR3/cx-flow/wiki/Building-CxFlow-from-the-Source) and run the following command:
-<br>**Note Once this wiki moves to checkmarx-ltd the links above need to be adjusted and this note can be deleted**
+Refer to [Webhook Registration](https://github.com/checkmarx-ltd/cx-flow/wiki/WebHook-Registration) for instructions on registering for WebHooks.
+To launch the WebHook WebService, select the [relevant jar file](https://github.com/checkmarx-ltd/cx-flow/wiki/Building-CxFlow-from-the-Source) and run the following command:
 
 `java -jar cx-flow-<ver>.jar`
 
