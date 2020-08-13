@@ -69,6 +69,7 @@ Jira ticket example:
 
 ## <a name="filters">Filters</a>
 SCA filtering has 2 sections: filter-severity & filter-score:
+<br/>
 [[/Images/SCA5.png|Example of filter-severity and filter-score]]
 * Filter Severity: is a list type and can have multiple values [high, medium, low] regardless the order and not case sensitive. When applying this filter the SCA results vulnerabilities will be sanitized according to the severities defined filter.
   * Special cases:
