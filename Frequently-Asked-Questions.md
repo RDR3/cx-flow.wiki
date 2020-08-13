@@ -92,8 +92,8 @@ Please see the Labs page or the quick start on the home page.
 
 ## <a name="multiple">Q: How does CxFlow work with multiple GitHub organizations or multiple JIRA projects?</a>
 Overrides can be used at the WebHook level and config as code can be added to the individual repos.
-[CxFlow Configuration](https://github.com/checkmarx-ltd/cx-flow/wiki/Configuration)
-[Config As Code](https://github.com/checkmarx-ltd/cx-flow/wiki/Config-As-Code)
+<br/>[CxFlow Configuration](https://github.com/checkmarx-ltd/cx-flow/wiki/Configuration)
+<br/>[Config As Code](https://github.com/checkmarx-ltd/cx-flow/wiki/Config-As-Code)
 
 ## <a name="singleyaml">Q: Can a single yaml file be used to connect to multiple defect tracking systems?</a>
 Yes - with the limitation of one Jira instance.
