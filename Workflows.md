@@ -22,10 +22,10 @@ Running CxFlow as a web service will enable registering WebHook Push and Pull/Me
 1. Findings are filtered based on defined criteria (see Filter details below)
 1. Service sends an email notification to all committers that scan is complete. The email includes direct links to issues based on Filtering
 1. Service publishes findings to defined Bug Tracking tool
-   1. Issues are collapsed (multiple issues of the same type in the same file are updated within 1 ticket) - See Bug Tracking details below.
-   1. Tickets are closed if the issue is remediated on next iteration of scan.
-   1. Tickets are re-opened in the event an issue is reintroduced.
-   1. All references within a ticket must be addressed before the Ticket is closed.
+   * Issues are collapsed (multiple issues of the same type in the same file are updated within 1 ticket) - See Bug Tracking details below.
+   * Tickets are closed if the issue is remediated on next iteration of scan.
+   * Tickets are re-opened in the event an issue is reintroduced.
+   * All references within a ticket must be addressed before the Ticket is closed.
 
 
 ## Command Line
@@ -39,10 +39,10 @@ The Parse mode uses the Checkmarx Scan XML as input to drive the automation:
 1. Automation executable ingests the XML.
 1. Findings are filtered based on defined criteria. Refer to the Filter details below.
 1. Automation executable publishes findings to the defined defect management tool.
-   1. Issues are collapsed (multiple issues of the same type in the same file are updated within one ticket). Refer to the Bug Tracking details below.
-   1. Tickets are closed, if the issue is remediated during the next iteration of the scan.
-   1. Tickets are re-opened, if an issue is reintroduced.
-   1. All references within a ticket must be addressed before the ticket is closed.
+   * Issues are collapsed (multiple issues of the same type in the same file are updated within one ticket). Refer to the Bug Tracking details below.
+   * Tickets are closed, if the issue is remediated during the next iteration of the scan.
+   * Tickets are re-opened, if an issue is reintroduced.
+   * All references within a ticket must be addressed before the ticket is closed.
 
 ### Source/Zip
 [[/Images/workflow8.png]]
@@ -58,10 +58,10 @@ The Parse mode uses the Checkmarx Scan XML as input to drive the automation:
 1. Findings are filtered based on defined criteria (see Filter details below)
 1. CxFlow Service sends an email notification to all committers that the scan is complete in the event that the email includes direct links to issues based on Filtering.
 1. CxFlow Service publishes findings to the defined Bug Tracking tool.
-   1. Issues are collapsed (multiple issues of the same type in the same file are updated within 1 ticket). See Bug Tracking details below.
-   1. Tickets are closed if the issue is remediated during the next iteration of the scan.
-   1. Tickets are re-opened in the event that an issue is reintroduced.
-   1. All references within a ticket must be addressed before the ticket is closed.
+   * Issues are collapsed (multiple issues of the same type in the same file are updated within 1 ticket). See Bug Tracking details below.
+   * Tickets are closed if the issue is remediated during the next iteration of the scan.
+   * Tickets are re-opened in the event that an issue is reintroduced.
+   * All references within a ticket must be addressed before the ticket is closed.
 
 ### Batch
 The batch mode execution is used to retrieve results of the latest scan(s) at Checkmarx and publish feedback/defects according to the bug-tracker specified. It is not used to drive scanning (or parse provided XML), but instead is 
@@ -71,9 +71,9 @@ The batch mode execution is used to retrieve results of the latest scan(s) at Ch
 1. CxFlow retrieves a list of all projects on the instance of Checkmarx.
 1. Generating a report is initiated for each project for the latest scan (if available).
 1. CxFlow ResultService threads out processing each project's results.
-   1. Each bug tracker is implementation specific
-   1. If file based (XML, CSV, JSON), a new file will be created per project.  The file name can be composed of Team, Project, and static content among other things
-   1. If Jira is used, the global Jira configuration is used for each project and the ability to drive the project, issuetype, custom field mappings and assignee can all be overridden by custom fields within Checkmarx.
+   * Each bug tracker is implementation specific
+   * If file based (XML, CSV, JSON), a new file will be created per project.  The file name can be composed of Team, Project, and static content among other things
+   * If Jira is used, the global Jira configuration is used for each project and the ability to drive the project, issuetype, custom field mappings and assignee can all be overridden by custom fields within Checkmarx.
 
 #### By Team
 Same as defined above for the Instance, except that it retrieves projects/scan results for a given team that is defined in the command line during execution.
@@ -81,7 +81,7 @@ Same as defined above for the Instance, except that it retrieves projects/scan r
 #### By Project
 1. Generating a report is initiated for the project of the latest scan.
 1. CxFlow ResultService projects results as follows:
-   1. Each bug tracker is a specific implementation.
-   1. If file based (XML, CSV, JSON), a new file is created per project.  The file name can be composed of Team, Project, and static content among other things.
-   1. If Jira is used, the global Jira configuration is used for each project and the ability to drive the project, issuetype, custom field mappings, assignee can all be overridden by custom fields within Checkmarx.
+   * Each bug tracker is a specific implementation.
+   * If file based (XML, CSV, JSON), a new file is created per project.  The file name can be composed of Team, Project, and static content among other things.
+   * If Jira is used, the global Jira configuration is used for each project and the ability to drive the project, issuetype, custom field mappings, assignee can all be overridden by custom fields within Checkmarx.
 
