@@ -94,7 +94,8 @@ The thresholds feature is supported in the following source-code managements:
 * BitBucket  
 
 ### Configuration changes required – via application.yml 
-Thresholds are configured in the application.yml within the sca section: 
+Thresholds are configured in the application.yml within the sca section:
+<br/>
 [[/Images/SCA6.png|Severity and Score Threshold examples]]
 
 ### On the supported SCM sections: (e.g. GitHub section) 
@@ -111,6 +112,7 @@ Cx-Flow uses the thresholds to ease its (no) tolerance of findings.
 * if no threshold is defined, cx-flow will fail the pull request if there is any finding. 
 * thresholds are checked after the execution of filters. 
 <br/>An example for pull request failure: 
+<br/>
 [[/Images/SCA7.png|Example of Pull Request Failure]]
 
 ## <a name="configurationascode">Configuration As Code</a>
@@ -167,4 +169,4 @@ In order to open SCA security tickets, set the bug tracker in cxflow app.yml fil
 * git scan:
   * -scan  --scanner=sca --app=MyApp --cx-project=test --repo-url=my-repo-url --repo-name=my-repo --branch=master --github  
 * local zip scan:
-  * -scan --app=MyApp --cx-team="my-team" --cx-project="project" -- f="/Users/myProjects/project"
+  * -scan --app=MyApp --cx-team="my-team" --cx-project="project" --f="/Users/myProjects/project"
