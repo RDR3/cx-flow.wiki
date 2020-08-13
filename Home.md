@@ -231,8 +231,8 @@ ResetSet rs = preparedStatement.executeQuery();
 No* = Default is applied
 
 ## <a name="gotchas">Gotchas!</a>
-<br>* Make sure the path to Git is configured in the Checkmarx web portal under Settings > Application Settings > General
-<br>* The guides here were written for CxSAST version 8.9. For version 9.0+ please see the 9.0 update page. For example, team path now uses / instead of \\
-<br>* Tokens have a maximum lifespan of 365 days. Having a secret rotation cycle in place is an important practice
-<br>* It is important to choose an encryption algorithm appropriate for your deployment 
-<br>* The automatic team name creation and assignment can be overwritten using the multi-tenant parameter in the .yml file
+* Make sure the path to Git is configured in the Checkmarx web portal under Settings > Application Settings > General
+* The guides here were written for CxSAST version 8.9. For version 9.0+ please see the 9.0 update page. For example, team path now uses / instead of \\
+* Tokens have a maximum lifespan of 365 days. Having a secret rotation cycle in place is an important practice
+* It is important to choose an encryption algorithm appropriate for your deployment 
+* The automatic team name creation and assignment can be overwritten using the multi-tenant parameter in the .yml file
