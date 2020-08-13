@@ -1,5 +1,5 @@
 * [GitHub Webhook Lab](#github)
-* [GitLab Webhook Lab](#github)
+* [GitLab Webhook Lab](#gitlab)
 * [Azure DevOps Webhook Lab](#azure)
 * [Bitbucket Webhook Lab](#bitbucket)
 * [CxFlow CLI & JIRA Lab](#clijira)
