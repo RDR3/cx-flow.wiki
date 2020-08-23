@@ -50,7 +50,8 @@ This lab is designed to teach the following topics:
 * How to scan on a Push to Protected Branch
 * Github Issue Creation on Push 
 
-### <a name="githubrequirements">Requirements:</a> #### [Top of Lab](#github)
+### <a name="githubrequirements">Requirements:</a> 
+##### [Top of Lab](#github)
 * Create a folder on the C:\ drive called CxFlow
 * Into this folder, download the latest CxFlow .jar for JDK8
 <br/>https://github.com/checkmarx-ltd/cx-flow/releases
@@ -117,6 +118,7 @@ cd C:\CxFlow
 ngrok http 8982
 ```
 ### <a name="githubprep">GitHub Prep</a>
+##### [Top of Lab](#github)
 * Create an account at www.github.com
 * Create a public repository titled CxFlowGithub
 * Import code from your favorite small demo codebase on github. This guide will use <br>https://github.com/psiinon/bodgeit
@@ -139,6 +141,7 @@ java -jar cx-flow-1.5.4.jar --spring.config.location="<path\to>\CxFlow\applicati
         * Select Events:  Pull Requests, Pushes
     * Click Add Webhook, there should be a checkmarx next to the hook name now
 ### <a name="githubtriggering">Triggering Scans with CxFlow</a>
+##### [Top of Lab](#github)
 * Open your IDE of choice. This demo will use IntelliJ
     * Check out code using Check out from Version Control, input the URL for your repo example:
 <br/>[https://github.com/<username\>/CxFlowGithub](http://github.com)
@@ -189,6 +192,7 @@ ResetSet rs = preparedStatement.executeQuery();
 * In the Checkmarx web portal, the CxFlowGithub-master project will now have both solved and recurrent issues. 
 * Congratulations, you have completed this lab!
 * [Back to Labs Table of Contents](#tableofcontents)
+##### [Top of Lab](#github)
 
 ## <a name="gitlab">GitLab Webhook Lab</a>
 * [Requirements](#gitlabrequirements)
@@ -203,6 +207,7 @@ This lab is designed to teach the following topics:
 * GitLab Issue Creation on a Push to Protected Branch
 
 ### <a name="gitlabrequirements">Requirements:</a>
+##### [Top of Lab](#gitlab)
 * Create a folder on the C:\ drive called CxFlow
 * Into this folder, download the latest CxFlow .jar for JDK8
 <br/>https://github.com/checkmarx-ltd/cx-flow/releases
@@ -269,6 +274,7 @@ cd C:\CxFlow
 ngrok http 8982
 ```
 ### <a name="gitlabprep">Gitlab Prep</a>
+##### [Top of Lab](#gitlab)
 * Create an account at http://www.gitlab.com
 * Create a new private group called <yourname\>-checkmarx
 * Create a new subgroup called GitLab CxFlow
@@ -298,6 +304,7 @@ java -jar cx-flow-1.5.4.jar --spring.config.location="<path\to>\CxFlow\applicati
     * Click Add Webhook 
 
 ### <a name="gitlabtriggering">Triggering Scans with CxFlow</a>
+##### [Top of Lab](#gitlab)
 * Open your favorite IDE of choice and clone the new repo, this lab will use Intellij & the repo created above: https://gitlab.com/<your_organization\>/cxflowgitlab
     * Open IntelliJ, click Check out from Version Control and input above URL, select next until done
 * Open README.md and add the following line, then save
@@ -360,6 +367,7 @@ ResetSet rs = preparedStatement.executeQuery();
 * Go to CxSAST and note that cxflowgitlab-master project has solved issues and recurrent issues
 * Congratulations, you have completed this lab!
 * [Back to Labs Table of Contents](#tableofcontents)
+##### [Top of Lab](#gitlab)
 
 ## <a name="azure">Azure DevOps Webhook Lab</a>
 * [Requirements](#adorequirements)
@@ -376,6 +384,7 @@ This lab is designed to teach the following topics:
 * Update, Open or Close tickets from Batch mode via CLI
 
 ### <a name="adorequirements">Requirements:</a>
+##### [Top of Lab](#azure)
 * Create a folder on the C:\ drive called CxFlow
 * Into this folder, download the latest CxFlow .jar for JDK8
 <br/>https://github.com/checkmarx-ltd/cx-flow/releases
@@ -446,6 +455,7 @@ ngrok http 8982
 ```
 
 ### <a name="adoprep">Azure DevOps Prep</a>
+##### [Top of Lab](#azure)
 * Create an account at https://azure.microsoft.com/en-us/services/devops/
 * Create a new organization if one does not already exist
 * Create a new private project called CxFlowADO
@@ -490,6 +500,7 @@ java -jar cx-flow-1.5.4.jar --spring.config.location="<path\to>\CxFlow\applicati
     * Click Add Webhook 
 
 ### <a name="adotriggering">Triggering Scans with CxFlow</a>
+##### [Top of Lab](#azure)
 * Open your favorite IDE of choice and clone the new repo
     * This lab will use VS Code 
     * VS Code download - https://code.visualstudio.com/download
@@ -641,6 +652,7 @@ java -jar cx-flow-1.6.5.jar --spring.config.location="C:\CxFlow\application.yml"
 * **Note** If a MachinaException is raised with a “Unable to determine target ADO project” message when executing this command, add the --alt-project parameter with the project’s name at the end, like --alt-project="CxFlowADO"  
 * Congratulations, you have completed this lab!
 * [Back to Labs Table of Contents](#tableofcontents)
+##### [Top of Lab](#azure)
 
 
 ## <a name="adopipeline">Azure DevOps Pipeline</a>
@@ -668,6 +680,7 @@ This documentation is to help organisations create and run CxFlow in Azure DevOp
 <br/>Below are examples of Azure DevOps Pipeline YAML files that use CxFlow to scan the code and create [Work Items](https://docs.microsoft.com/en-us/azure/devops/boards/work-items/about-work-items?view=azure-devops&tabs=agile-process) with vulnerabilities. CxFlow is invoked with custom workflow(s) that an organization might require.
 
 ### <a name="windowsagents">Windows Agents</a>
+##### [Top of Lab](#adopipeline)
 This Windows based script is called entrypoint.ps1 which is the Powershell script that allows developers to run a wrapper around CxFlow. This can be distributed to all (security focused) Agents in the environment along with the application.yml and the Java archive of CxFlow.
 <br/> **Auto-downloader**
 <br/> The Powershell script has the ability to download automatically the current release of CxFlow as a Jar off the GitHub Releases. This feature can be disabled in environments that do not allow out-bound connections to the internet or downloading of binaries.
@@ -692,6 +705,7 @@ stages:
         filePath: '.\entrypoint.ps1'
 ```
 ### <a name="adopipelinedocker">Docker Containers</a>
+##### [Top of Lab](#adopipeline)
 The docker container version of CxFlow runs the exact same code as the Linux based Agents do. The only primary difference is that you can create a Docker image (container all the code and configuration) in a single binary which is immutable and can be distributed by using Docker Registries.
 ```
 pool:
@@ -714,6 +728,7 @@ stages:
         CHECKMARX_PASSWORD: $(CHECKMARX_PASSWORD)
 ```
 ### <a name="adopipelineconfiguration">Configuration</a>
+##### [Top of Lab](#adopipeline)
 The application.yml is where most of the static settings are stored that do not change. These can be configured per organisation and nothing sensitive should be stored in this file unless encrypted (encrypt them using [Jasypt](http://www.jasypt.org/)).
 ```
 # ...
@@ -740,6 +755,7 @@ azure:
   block-merge: true
 ```
 ### <a name="adopipelinenine">When Upgrading to CxSAST v9.0 and above</a>
+##### [Top of Lab](#adopipeline)
 When updating to CxSAST version 9.0 or above, the REST API changes so CxFlow needs to swap to version 9.0 support and some configuration changes need to be done. This requires the following changes:
 <br/>More information can be found on the CxSAST Version 9.0 page
 ```
@@ -755,6 +771,7 @@ checkmarx:
 The Team syntax changes from version 8.9 to 9.0. Originally back-slashes are now forward-slashes.
 
 ### <a name="adopipelineenvironmentvariables">Environment Variables</a>
+##### [Top of Lab](#adopipeline)
 Here is a list the different variables that can be passed into the Docker environment or the endpoint.sh script.
 
 Name | Required? | Description
@@ -771,11 +788,13 @@ CXFLOW_KEY | No | This key is used for decryption of the tokens or sensitive dat
 CXFLOW_KEY_ALGORITHM | No | Custom algorithm you want to use with Jasypt. The default value is PBEWITHHMACSHA512ANDAES_256.
 
 ### <a name="adopipelinescripts">Scripts</a>
+##### [Top of Lab](#adopipeline)
 These scripts are used on an Azure DevOps Agent as part of a Pipeline. They provide a wrapper around CxFlow to automatically pull out various [built-in Azure Pipeline variables](https://docs.microsoft.com/en-us/azure/devops/pipelines/build/variables?view=azure-devops&tabs=yaml) to provide a seamless experience for organisations. Many of the variables are dictated based on environment variables passed into the Docker container at run time or the application.yml.
 <br/>These can be updated to your requirements and can be different from organisation-to-organisation.
 <br/>The entrypoint.sh script is to support both Linux based agents and it’s the entry point for the Docker image.
 
 ### <a name="adopipelinebuilding">Building</a>
+##### [Top of Lab](#adopipeline)
 **Docker Image**
 We recommend that organisations create a git repository of these files to track changes and easily deploy the images for all pipelines in the organisation in a private registry. 
 <br/>Note: This Docker image can be used for any pipelines as long as the ADO variables being supplied are updated to corresponding build systems/bug tracking systems.
@@ -815,6 +834,7 @@ steps:
 ```
 <br/>Congratulations, you have completed this lab!
 <br/>[Back to Labs Table of Contents](#tableofcontents)
+##### [Top of Lab](#adopipeline)
 
 
 ## <a name="bitbucket">Bitbucket Cloud Webhook Lab</a>
@@ -830,6 +850,7 @@ This lab is designed to teach the following topics:
 * How to work with version control & remediate code in Eclipse IDE
 
 ### <a name="bitbucketrequirements">Requirements:</a>
+##### [Top of Lab](#bitbucket)
 * Create a folder on the C:\ drive called CxFlow
 * Into this folder, download the latest CxFlow .jar for JDK8
 <br/>https://github.com/checkmarx-ltd/cx-flow/releases
@@ -840,7 +861,7 @@ This lab is designed to teach the following topics:
 <br/> Under the Checkmarx heading, you should enter your service account's username, password, and confirm the base-url. Under the Github heading please enter your Github token and web-hook token if you have entered a value for the web-token different from this guide's value of 12345. Finally, enter another port if you are using a port other than 8982.
 <br/>**Note** This .yml file is for CxSAST version 8.9. For later versions, navigate to the 9.0 link on the side bar
 <br/>**Note** The client-secret value included here is the correct value for CxSAST and is not actually a secret value. It is the OIDC client secret used for API login to Checkmarx.
-<br/>**Note** Please note the unique token configuration for bitbucket, ###<bitbucketuser>###:###<bitbuckettoken>###
+<br/>**Note** Please note the unique token configuration for bitbucket, ###\<bitbucketuser\>###:###\<bitbuckettoken\>###
 ```
 server:
   port: 8982
@@ -894,6 +915,7 @@ cd C:\CxFlow
 ngrok http 8982
 ```
 ### <a name="bitbucketprep">Bitbucket Prep</a>
+##### [Top of Lab](#bitbucket)
 * Login or sign up for an account at https://www.bitbucket.org
 * **Note** Use the same email address you used or will use to setup JIRA
 * [Connect JIRA and Bitbucket](https://support.atlassian.com/bitbucket-cloud/docs/connect-bitbucket-cloud-to-jira-software-cloud/)
@@ -919,6 +941,7 @@ java -jar cx-flow-1.5.4.jar --spring.config.location="<path\to>\CxFlow\applicati
 * Click Save 
 
 ### <a name="bitbuckettriggering">Triggering Scans with CxFLow</a>
+##### [Top of Lab](#bitbucket)
 * Open your favorite IDE of choice and clone the new repo
 * This lab will use Eclipse
 * Open Eclipse, click File > Import > Git > Projects from Git (Next) >Clone URI (Next)
@@ -978,6 +1001,7 @@ ResetSet rs = preparedStatement.executeQuery();
 * Go to CxSAST and note that cxflowbitbucket-master project has solved issues and recurrent issues
 * Congratulations, you have completed this lab!
 * [Back to Labs Table of Contents](#tableofcontents)
+##### [Top of Lab](#bitbucket)
 
 
 ## <a name="clijira">CxFlow CLI & JIRA Lab</a>
@@ -986,11 +1010,14 @@ ResetSet rs = preparedStatement.executeQuery();
 * [Triggering Scans with CxFlow](#clitriggering)
 * [Back to Labs Table of Contents](#tableofcontents)
 <br/>
+
 This lab is designed to teach the following topics:
 * How to configure a Jira project for CxFlow
 * Automated ticket creation using CxFlow CLI
 * Scanning via CxFlow CLI
+
 ### <a name="clirequirements">Requirements:</a>
+##### [Top of Lab](#clijira)
 * Create a folder on the C:\ drive called CxFlow
 * Into this folder, download the latest CxFlow .jar for JDK8
 <br/>https://github.com/checkmarx-ltd/cx-flow/releases
@@ -1078,6 +1105,7 @@ jira:
 ```
 
 ### <a name="cliprep">Jira Prep</a>
+##### [Top of Lab](#clijira)
 * Sign up for free Atlassian Cloud account at https://www.atlassian.com/try/cloud/signup?bundle=jira-software&edition=free
 * **Note** If your company email is already associated with an Atlassian account, to follow this guide:
     * Open an incognito browser window
@@ -1110,6 +1138,7 @@ jira:
     * Click Update
 
 ### <a name="clitriggering">Triggering Scans with CxFLow</a>
+##### [Top of Lab](#clijira)
 * After the .YML file is completely filled out and saved
 * The following command clones a github repo, creates a CxSAST scan for the cloned repo, and creates tickets according to the .yml file
 ```
@@ -1130,6 +1159,7 @@ cd C:\CxFlow
 java -jar cx-flow-1.6.5.jar --spring.config.location="C:\CxFlow\application-jira.yml" --project --cx-team="CxServer\SP\Company" --cx-project="DVWA" --app="DVWA"
 ```
 * Open the APPSEC project in Jira and note the vulnerabilities that have been opened
+
 ### Bonus
 * You can kick off batch mode ticket creation in any Linux pipeline by supplying the application.yml file and using the following code to download CxFlow and run
 * **Note** Replace cx-project and app flags with environment variables relevant to the pipeline
@@ -1148,11 +1178,13 @@ java -jar cx-flow-1.6.5.jar --spring.config.location="./application.yml" --scan 
 * [EmailPNEVulns.ps1](#emailpne)
 * [Back to Labs Table of Contents](#tableofcontents)
 <br/>
+
 This lab is designed to teach the following topics:
 * Run CxFlow in batch mode with XML results output
 * Automate email notifications on Proposed Not Exploitable Vulnerabilities using the [EmailPNEVulns.ps1](#emailpne) script below
 
 ### <a name="batchrequirements">Requirements:</a>
+##### [Top of Lab](#batch)
 * Create a folder on the C:\ drive called CxFlow
 * Into this folder, download the latest CxFlow .jar for JDK8
 <br/>https://github.com/checkmarx-ltd/cx-flow/releases
@@ -1160,7 +1192,7 @@ This lab is designed to teach the following topics:
 <br/>**Note** This guide is using CxFlow version 1.5.4, if you download another version, input your version in the command below
 * Create a new file called EmailPNEVulns.ps1 in C:\Flow with the text at the bottom of the page and replace any values surrounded in ###<\>### with your appropriate values, see [SMTP Server Prep](#smtpserverprep) steps below
 * In the same folder create a file titled application-email.yml
-* Add the text below to the application-email.yml file replacing any values enclosed in ###<\>### with your appropriate value 
+* Add the text below to the application-email.yml file replacing any values enclosed in ###\<\>### with your appropriate value 
 <br/> Under the Checkmarx heading, you should enter your service account's username, password, and confirm the base-url. Under the Github heading please enter your Github token and web-hook token if you have entered a value for the web-token different from this guide's value of 12345. Finally, enter another port if you are using a port other than 8982.
 <br/>**Note** This .yml file is for CxSAST version 8.9. For later versions, navigate to the 9.0 link on the side bar
 <br/>**Note** The client-secret value included here is the correct value for CxSAST and is not actually a secret value. It is the OIDC client secret used for API login to Checkmarx.
@@ -1203,6 +1235,7 @@ cx-xml:
 ```
 
 ### <a name="SMTP Server Prep">SMTP Server Prep</a>
+##### [Top of Lab](#batch)
 * Open a google chrome browser window & signup for SendGrid using a personal or fake email
     * https://signup.sendgrid.com/
     * **Note** After April 6, 2020, Single Sender Verification may be required, see:
@@ -1219,6 +1252,7 @@ cx-xml:
 * After the scan completes, open the CxViewer & mark all SQL_Injection as Proposed Not Exploitable
 
 ### <a name="batchtriggering">Triggering Scans with CxFLow</a>
+##### [Top of Lab](#batch)
 * After the .YML file and .PS1 file are completely filled out and saved
 * Run CxFlow in batch mode & the email PowerShell script by opening a Powershell prompt and typing the following
 ```
@@ -1228,10 +1262,12 @@ java -jar cx-flow-1.6.5.jar --spring.config.location="C:\CxFlow\application-emai
 ```
 * Open your email & verify that the Proposed Not Exploitable results have been emailed.
 * The email might be in your junk folder.
+
 ### Bonus
 You can use Windows Task Scheduler to call the above commands/scripts & run this every evening.
 
 ### <a name="emailpne">EmailPNEVulns.ps1</a>
+##### [Top of Lab](#batch)
 ```
 
 # Usage: EmailPNEVulns.ps1 -results_xml <path-to-xml-results> -email_to <comma-separated-email-addresses>
@@ -1356,6 +1392,7 @@ catch {
 ```
 * Congratulations, you have completed this lab!
 * [Back to Labs Table of Contents](#tableofcontents)
+##### [Top of Lab](#batch)
 
 
 ## <a name="githuboverrides">GitHub Overrides & JIRA  Lab</a>
@@ -1365,6 +1402,7 @@ catch {
 * [Triggering Scans with CxFlow](#overridestriggering)
 * [Back to Labs Table of Contents](#tableofcontents)
 <br/>
+
 This lab is designed to teach the following topics:
 * Automated ticket creation for JIRA using CxFlow in Webhook mode
 * Organization level webhooks
@@ -1372,6 +1410,7 @@ This lab is designed to teach the following topics:
 * Branching & scanning best practices
 
 ### <a name="overridesrequirements">Requirements</a>
+##### [Top of Lab](#hithuboverrides)
 **Note** Prerequisites include completing the following two labs:
     * [GitHub WebHook Lab](#github)
     * [CxFlow CLI & JIRA Lab](#clijira)
@@ -1483,6 +1522,7 @@ ngrok http 8982
 ```
 
 ### <a name="overridesprep">GitHub Override Prep</a>
+##### [Top of Lab](#hithuboverrides)
 * Login to [GitHub](https://github.com/)
 * Create a new organization called <yourname\>-cxflowgithub
 * Click create New repository \> Import and import your favorite small repository
@@ -1508,6 +1548,7 @@ ngrok http 8982
     * Click Add Webhook - there should be a checkmark next to the hook name now
 
 ### <a name="overridestriggering">Triggering Scans with CxFLow</a>
+##### [Top of Lab](#hithuboverrides)
 * After the .yml file is completely filled out and saved
 * Start CxFlow in webhook mode by opening a CMD prompt and typing the following
 ```
@@ -1573,3 +1614,4 @@ import java.sql.PreparedStatement;
     * **Optional** Click Delete Branch button to delete the fix/APPSEC-## branch.  If you selected the Branch or tag deletion event when creating the webhook, the -pr project will be deleted in CxSAST.
 * Congratulations, you have completed this lab!
 * [Back to Labs Table of Contents](#tableofcontents)
+##### [Top of Lab](#hithuboverrides)
