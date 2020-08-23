@@ -88,7 +88,7 @@ CxFlow feature requests and issues should be reported like any other product fea
 You can find the current release on the [GitHub releases page](https://github.com/checkmarx-ts/cx-flow/releases).
 
 ## <a name="getstarted">Q: How do I get started with CxFlow?</a>
-Please see the Labs page or the quick start on the home page.
+Please see the [Labs](https://github.com/checkmarx-ltd/cx-flow/wiki/Labs) page or the quick start on the home page.
 
 ## <a name="multiple">Q: How does CxFlow work with multiple GitHub organizations or multiple JIRA projects?</a>
 Overrides can be used at the WebHook level and config as code can be added to the individual repos.
