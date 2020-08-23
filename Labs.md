@@ -1234,7 +1234,7 @@ cx-xml:
   data-folder: "./"
 ```
 
-### <a name="SMTP Server Prep">SMTP Server Prep</a>
+### <a name="smtpserverprep">SMTP Server Prep</a>
 ##### [Top of Lab](#batch)
 * Open a google chrome browser window & signup for SendGrid using a personal or fake email
     * https://signup.sendgrid.com/
@@ -1410,7 +1410,7 @@ This lab is designed to teach the following topics:
 * Branching & scanning best practices
 
 ### <a name="overridesrequirements">Requirements</a>
-##### [Top of Lab](#hithuboverrides)
+##### [Top of Lab](#githuboverrides)
 **Note** Prerequisites include completing the following two labs:
     * [GitHub WebHook Lab](#github)
     * [CxFlow CLI & JIRA Lab](#clijira)
@@ -1522,7 +1522,7 @@ ngrok http 8982
 ```
 
 ### <a name="overridesprep">GitHub Override Prep</a>
-##### [Top of Lab](#hithuboverrides)
+##### [Top of Lab](#githuboverrides)
 * Login to [GitHub](https://github.com/)
 * Create a new organization called <yourname\>-cxflowgithub
 * Click create New repository \> Import and import your favorite small repository
@@ -1548,7 +1548,7 @@ ngrok http 8982
     * Click Add Webhook - there should be a checkmark next to the hook name now
 
 ### <a name="overridestriggering">Triggering Scans with CxFLow</a>
-##### [Top of Lab](#hithuboverrides)
+##### [Top of Lab](#githuboverrides)
 * After the .yml file is completely filled out and saved
 * Start CxFlow in webhook mode by opening a CMD prompt and typing the following
 ```
@@ -1614,4 +1614,4 @@ import java.sql.PreparedStatement;
     * **Optional** Click Delete Branch button to delete the fix/APPSEC-## branch.  If you selected the Branch or tag deletion event when creating the webhook, the -pr project will be deleted in CxSAST.
 * Congratulations, you have completed this lab!
 * [Back to Labs Table of Contents](#tableofcontents)
-##### [Top of Lab](#hithuboverrides)
+##### [Top of Lab](#githuboverrides)
