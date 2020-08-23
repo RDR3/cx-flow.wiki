@@ -45,6 +45,7 @@
 * [Back to Labs Table of Contents](#tableofcontents)
 <br/>
 This lab is designed to teach the following topics:
+
 * How to scan on a Pull Request to a Protected Branch
 * How to scan on a Push to Protected Branch
 * Github Issue Creation on Push 
@@ -196,6 +197,7 @@ ResetSet rs = preparedStatement.executeQuery();
 * [Back to Labs Table of Contents](#tableofcontents)
 <br/>
 This lab is designed to teach the following topics:
+
 * How to scan on a Merge Request to a Protected Branch
 * How to scan on a Push to Protected Branch
 * GitLab Issue Creation on a Push to Protected Branch
@@ -366,6 +368,7 @@ ResetSet rs = preparedStatement.executeQuery();
 * [Back to Labs Table of Contents](#tableofcontents)
 <br/>
 This lab is designed to teach the following topics:
+
 * How to Commit & Push code changes using Visual Studio Code
 * How to  scan on a Merge Request to a Protected Branch
 * How to  scan on a Push to Protected Branch
@@ -455,7 +458,7 @@ ngrok http 8982
     * Copy this token and keep safe - it should be pasted into the token: <> of the application-azure.yml
 * After .YML file is completely filled out and saved, start CxFlow in webhook mode by opening a CMD prompt and typing the following
 <br/> **Note** change the version # for CxFlow appropriately and insert your correct path to the applicaiton.yml file, for example: 
-<br/>```--spring.config.location="C:\CxFlow\application.yml"```
+<br/>--spring.config.location="C:\CxFlow\application.yml"
 ```
 cd C:\CxFlow
 java -jar cx-flow-1.5.4.jar --spring.config.location="<path\to>\CxFlow\application.yml" --web
@@ -537,45 +540,61 @@ sqlCommand.Add(All.FindByType("SqliteCommand"));
 CxList SqlCeCommandParameters = sqlCommand.GetMembersOfTarget().FindByShortName("Parameters"); 
 result.Add(SqlCeCommandParameters.GetMembersOfTarget().FindByShortNames(new List<string> {"AddWithValue", "Add", "AddRange"}));
 ```
-        * In the file WebGoat/App_Code/DB/MySqlDbProvider.cs
-        * Replace lines 203-205 with the following to remediate data flow from the “Value” source object on line 89 before command.ExecuteScalar()
+       
+* In the file WebGoat/App_Code/DB/MySqlDbProvider.cs
+* Replace lines 203-205 with the following to remediate data flow from the “Value” source object on line 89 before command.ExecuteScalar()
+
 ```
                     string sql = "select email from CustomerLogin where customerNumber = @customerNumber";
                     MySqlCommand command = new MySqlCommand(sql, connection);
                     command.Parameters.AddWithValue("@customerNumber", customerNumber);
 ```
-        * Replace lines 273 with the following to remediate data flows from the “Value” & “Text” source objects on line 41
+
+* Replace lines 273 with the following to remediate data flows from the “Value” & “Text” source objects on line 41
+
 ```
             string sql = "insert into Comments(productCode, email, comment) values (@productCode=productCode,@email=email,@comment=comment)";
 ```
-        * Insert the following at line 283 before command.ExecuteNonQuery();
+
+* Insert the following at line 283 before command.ExecuteNonQuery();
+
 ```
                     command.Parameters.AddWithValue("@productCode", productCode);
                     command.Parameters.AddWithValue("@email", email);
                     command.Parameters.AddWithValue("@comment", comment);
 ```
-        * Add the following on line 9 to import the correct package
+
+* Add the following on line 9 to import the correct package
+
 ```
 using System.Data.SqlClient; 
 ```
-        * WebGoat/App_Code/DB/SqliteDbProvider.cs
-        * Replace lines 190-192 with the following to remediate data flow from the “Value” source object on line 89 before command.ExecuteScalar()
+
+* WebGoat/App_Code/DB/SqliteDbProvider.cs
+* Replace lines 190-192 with the following to remediate data flow from the “Value” source object on line 89 before command.ExecuteScalar()
+
 ```
                     string sql = "select email from CustomerLogin where customerNumber = @customerNumber";
                     SqliteCommand command = new SqliteCommand(sql, connection);
                     command.Parameters.AddWithValue("@customerNumber", customerNumber);
 ```
-        * Replace lines 265 with the following to remediate data flows from the “Value” & “Text” source objects on line 41
+
+* Replace lines 265 with the following to remediate data flows from the “Value” & “Text” source objects on line 41
+
 ```
             string sql = "insert into Comments(productCode, email, comment) values (@productCode=productCode,@email=email,@comment=comment)";
 ```
-        * Insert the following at line 275 before command.ExecuteNonQuery();
+
+* Insert the following at line 275 before command.ExecuteNonQuery();
+
 ```
                     command.Parameters.AddWithValue("@productCode", productCode);
                     command.Parameters.AddWithValue("@email", email);
                     command.Parameters.AddWithValue("@comment", comment);
 ```
-        * Replace lines 419-425 with the following to flows from the “Request” source object on line 55
+
+* Replace lines 419-425 with the following to flows from the “Request” source object on line 55
+
 ```
                 SqliteCommand command = new SqliteCommand(sql, connection);
                 da = new SqliteDataAdapter(sql, connection);
@@ -587,10 +606,13 @@ using System.Data.SqlClient;
                 sql = "select * from Comments where productCode = @productCode";
                 da.Fill(ds, "comments");
 ```
-        * Add the following on line 9 to import the correct package
+
+* Add the following on line 9 to import the correct package
+
 ```
 using System.Data.SqlClient; 
 ```
+
 * Save the files then commit to the local repo and push to origin using the command palette
     * git:commit
     * Message = added parameterization in DB providers
@@ -633,6 +655,7 @@ java -jar cx-flow-1.6.5.jar --spring.config.location="C:\CxFlow\application.yml"
 <br/>
 This documentation is to help organisations create and run CxFlow in Azure DevOps (ADO) Pipelines.
 <br/>The key features of doing this are:
+
 * Utilize CxFlow as a Stage/Task in ADO Pipelines
 * Automatically determine matching variables between the Azure Pipeline and Checkmarx
      * Variables can optionally be statically set by the developer team
@@ -643,10 +666,12 @@ This documentation is to help organisations create and run CxFlow in Azure DevOp
 * Ability to create custom workflows for pipelines to run via the endpoint script
     * Run multi-stage CxFlow jobs
 <br/>Below are examples of Azure DevOps Pipeline YAML files that use CxFlow to scan the code and create [Work Items](https://docs.microsoft.com/en-us/azure/devops/boards/work-items/about-work-items?view=azure-devops&tabs=agile-process) with vulnerabilities. CxFlow is invoked with custom workflow(s) that an organization might require.
+
 ### <a name="windowsagents">Windows Agents</a>
 This Windows based script is called entrypoint.ps1 which is the Powershell script that allows developers to run a wrapper around CxFlow. This can be distributed to all (security focused) Agents in the environment along with the application.yml and the Java archive of CxFlow.
 <br/> **Auto-downloader**
 <br/> The Powershell script has the ability to download automatically the current release of CxFlow as a Jar off the GitHub Releases. This feature can be disabled in environments that do not allow out-bound connections to the internet or downloading of binaries.
+
 ```
 trigger:
 - master
