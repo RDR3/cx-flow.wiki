@@ -12,13 +12,13 @@ This is a set of example yml file configurations used with CxFlow to integrate w
 * GitHub
 * GitLab
 
-* ** Issue Tracking**
+* **Issue Tracking**
 * Azure
 * GitHUb
 * GitLab
 * JIRA
 
-**Note** The current examples use http communication. It is recommended that the webtokens be changed to something more secure.
+**Note** The current examples use http communication. It is recommended that the webtokens be changed to use a more secure protocol.
 
 ### <a name="eightdotnine">CxSAST v8.9 .yml Example File</a>
 ```
