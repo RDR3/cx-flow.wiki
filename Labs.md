@@ -50,7 +50,7 @@ This lab is designed to teach the following topics:
 * How to scan on a Push to Protected Branch
 * Github Issue Creation on Push 
 
-### <a name="githubrequirements">Requirements:</a>
+### <a name="githubrequirements">Requirements:</a> #### [Top of Lab](#github)
 * Create a folder on the C:\ drive called CxFlow
 * Into this folder, download the latest CxFlow .jar for JDK8
 <br/>https://github.com/checkmarx-ltd/cx-flow/releases
@@ -692,7 +692,7 @@ stages:
         filePath: '.\entrypoint.ps1'
 ```
 ### <a name="adopipelinedocker">Docker Containers</a>
-<br/> The docker container version of CxFlow runs the exact same code as the Linux based Agents do. The only primary difference is that you can create a Docker image (container all the code and configuration) in a single binary which is immutable and can be distributed by using Docker Registries.
+The docker container version of CxFlow runs the exact same code as the Linux based Agents do. The only primary difference is that you can create a Docker image (container all the code and configuration) in a single binary which is immutable and can be distributed by using Docker Registries.
 ```
 pool:
   vmImage: 'ubuntu-latest'
@@ -789,6 +789,7 @@ docker build -t organisation/cxflow .
 docker push private-registry:5000/organisation/cxflow
 ```
 Feel free to change the name of the image to anything but make sure that the pipelines match the container name.
+
 <br/>**Build CxFlow using an Azure Pipeline**
 <br/>If you have created a separate repository in Azure DevOps and use this simple pipeline to build and push the Docker image into an internal registry. This allows for organisations to automatically make updates to CxFlow, commit the changes, build the Docker container and push them to a globally accessible directory. 
 ```
@@ -822,10 +823,12 @@ steps:
 * [Triggering Scans with CxFlow](#bitbuckettriggering)
 * [Back to Labs Table of Contents](#tableofcontents)
 <br/>
+
 This lab is designed to teach the following topics:
 * How to scan on a Merge Request to a Protected Branch
 * How to scan on a Push to Protected Branch which opens tickets in JIRA
 * How to work with version control & remediate code in Eclipse IDE
+
 ### <a name="bitbucketrequirements">Requirements:</a>
 * Create a folder on the C:\ drive called CxFlow
 * Into this folder, download the latest CxFlow .jar for JDK8
