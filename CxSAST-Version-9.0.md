@@ -1,4 +1,4 @@
-* [9.0 Configuration chnages](#nine)
+* [9.0 Configuration changes](#nine)
 * [CxSAST v9.0 .yml Example File](#ninedotzero)
 
 ### <a name="nine">9.0 Configuration Changes</a>
