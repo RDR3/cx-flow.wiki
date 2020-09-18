@@ -610,88 +610,8 @@ The following ECS Task Definition can be used to define the CxFlow Task and inje
 }
 
 ```
-<br/>
-```
-{
-  "containerDefinitions": [{
-    "portMappings": [{
-        "hostPort": 8080,
-        "containerPort": 8080,
-        "protocol": "http"
-      }],
-      "essential": true,
-      "name": "cxflow-container",
-      "image": "XXXXXXXXXXXX.dkr.ecr.us-east-1.amazonaws.com/cxflow:latest",
-      "logConfiguration": {
-        "logDriver": "awslogs",
-        "options": {
-          "awslogs-group": "/app/cxflow",
-          "awslogs-region": "us-east-1",
-          "awslogs-stream-prefix": "cx-"
-        }
-      },
-      "secrets": [{
-        "name": "CHECKMARX_USERNAME",
-        "valueFrom": "/cxflow/checkmarx/username"
-      },
-      {
-        "name": "CHECKMARX_PASSWORD",
-        "valueFrom": "/cxflow/checkmarx/password"
-      },
-      {
-        "name": "CHECKMARX_BASE_URL",
-        "valueFrom": "/cxflow/checkmarx/url"
-      },
-      {
-        "name": "CX_FLOW_TOKEN",
-        "valueFrom": "/cxflow/token"
-      },
-      {
-        "name": "GITHUB_TOKEN",
-        "valueFrom": "/cxflow/github/token"
-      },
-      {
-        "name": "GITHUB_WEBHOOK_TOKEN",
-        "valueFrom": "/cxflow/github/webhook-token"
-      },
-      {
-        "name": "AZURE_TOKEN",
-        "valueFrom": "/cxflow/azure/token"
-      },
-      {
-        "name": "AZURE_WEBHOOK_TOKEN",
-        "valueFrom": "/cxflow/azure/webhook-token"
-      },
-      {
-        "name": "GITLAB_TOKEN",
-        "valueFrom": "/cxflow/gitlab/token"
-      },
-      {
-        "name": "GITLAB_WEBHOOK_TOKEN",
-        "valueFrom": "/cxflow/gitlab/webhook-token"
-      },
-      {
-        "name": "BITBUCKET_TOKEN",
-        "valueFrom": "/cxflow/bitbucket/token"
-      },
-      {
-        "name": "BITBUCKET_WEBHOOK_TOKEN",
-        "valueFrom": "/cxflow/bitbucket/webhook-token"
-      }]
-    }
-  ],
-  "networkMode": "awsvpc",
-  "executionRoleArn": "arn:aws:iam::XXXXXXXXXX:role/ecsTaskExecutionRole",
-  "taskRoleArn": "arn:aws:iam::XXXXXXXXXXX:role/ecsTaskExecutionRole",
-  "memory": "2048",
-  "cpu": "512",
-  "requiresCompatibilities": [
-    "FARGATE"
-  ],
-  "family": "cxflow"
-}
-```
 
+<br/>
 The following command can be used to define the task definition within ECS (using AWS CLI):
 
 ```
