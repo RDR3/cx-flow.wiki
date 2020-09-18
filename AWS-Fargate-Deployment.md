@@ -691,17 +691,23 @@ The following ECS Task Definition can be used to define the CxFlow Task and inje
   "family": "cxflow"
 }
 ```
+
 The following command can be used to define the task definition within ECS (using AWS CLI):
+
 ```
 aws ecs register-task-definition --cli-input-json file://fargate.json
 ```
+
 ## <a name="createservice">Create Service</a>
 To create a service to run the defined task the following can be leveraged:
+
 ```
 aws ecs create-service --cluster FieldDevelopment --service-name cxflow-service --task-definition cxflow:1 --desired-count 1 --launch-type "FARGATE" --network-configuration "awsvpcConfiguration={subnets=[subnet-XXXXXX],securityGroups=[sg-XXXXXX,sg-XXXXXXX], assignPublicIp=ENABLED}"
 ```
+
 <br/>**Note** The --task-definition # (i.e. cxflow:1) is linked directly with the current version, which is applicable to the number of times the definition has been revised.  
 <br/>**Note** This command should be tailored to the specific use case.  Specifically, network architecture must be considered (awsvpcConfiguration).  The above assigns a Public IP directly, which will not be appropriate for most (if not all) deployments.  This should consider any ALB, NGINX and other containers within the orhestration.
+
 ## <a name="security">CxFlow Security Groups</a>
 <br/>CxFlow should NOT be exposed directly on the internet without considering the requirements for connectivity.  
 <br/>GitHub, Azure DevOps, Bitbucket all have IP CIDR ranges that can be referenced for white-listing:
@@ -711,13 +717,16 @@ aws ecs create-service --cluster FieldDevelopment --service-name cxflow-service 
 <br/>On-premise architecture and security controls should be reviewed and implemented on a per-customer basis.
 <br/>**Note** GitLab does not have a defined CIDR range and must be considered with caution
 <br/>**Note** CxFlow should be placed into a network zone / DMZ that does not have any network access beyond required connectivity points.
+
 ## <a name="monitoring">Monitoring</a>
 Actuator endpoint can be used to monitor whether the service is up / online:
 <br/>Example: http://cxflow.XXXXX:8080/actuator/health
+
 ```
 {
 "status": "UP"
 }
 ```
+
 <br/>**Note**  Actuator can be leveraged for many other monitoring purposes:
 <br/>https://docs.spring.io/spring-boot/docs/current/reference/html/production-ready-features.html
